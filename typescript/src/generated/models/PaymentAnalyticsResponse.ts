@@ -34,6 +34,20 @@ import {
     CurrencyTotalsToJSON,
     CurrencyTotalsToJSONTyped,
 } from './CurrencyTotals';
+import type { DisputeTotals } from './DisputeTotals';
+import {
+    DisputeTotalsFromJSON,
+    DisputeTotalsFromJSONTyped,
+    DisputeTotalsToJSON,
+    DisputeTotalsToJSONTyped,
+} from './DisputeTotals';
+import type { PaymentMethodTotals } from './PaymentMethodTotals';
+import {
+    PaymentMethodTotalsFromJSON,
+    PaymentMethodTotalsFromJSONTyped,
+    PaymentMethodTotalsToJSON,
+    PaymentMethodTotalsToJSONTyped,
+} from './PaymentMethodTotals';
 import type { SpenderAggregate } from './SpenderAggregate';
 import {
     SpenderAggregateFromJSON,
@@ -117,6 +131,18 @@ export interface PaymentAnalyticsResponse {
     refundedUserCount?: number;
     /**
      * 
+     * @type {Array<DisputeTotals>}
+     * @memberof PaymentAnalyticsResponse
+     */
+    disputesByCurrency?: Array<DisputeTotals>;
+    /**
+     * 
+     * @type {Array<PaymentMethodTotals>}
+     * @memberof PaymentAnalyticsResponse
+     */
+    paymentMethodBreakdown?: Array<PaymentMethodTotals>;
+    /**
+     * 
      * @type {PaymentAnalyticsResponseGroupByType}
      * @memberof PaymentAnalyticsResponse
      */
@@ -171,6 +197,8 @@ export function PaymentAnalyticsResponseFromJSONTyped(json: any, ignoreDiscrimin
         'topSpenders': ((json['topSpenders'] as Array<any>).map(SpenderAggregateFromJSON)),
         'refundedByCurrency': json['refundedByCurrency'] == null ? undefined : ((json['refundedByCurrency'] as Array<any>).map(CurrencyTotalsFromJSON)),
         'refundedUserCount': json['refundedUserCount'] == null ? undefined : json['refundedUserCount'],
+        'disputesByCurrency': json['disputesByCurrency'] == null ? undefined : ((json['disputesByCurrency'] as Array<any>).map(DisputeTotalsFromJSON)),
+        'paymentMethodBreakdown': json['paymentMethodBreakdown'] == null ? undefined : ((json['paymentMethodBreakdown'] as Array<any>).map(PaymentMethodTotalsFromJSON)),
         'groupBy': json['groupBy'],
     };
 }
@@ -196,6 +224,8 @@ export function PaymentAnalyticsResponseToJSONTyped(value?: PaymentAnalyticsResp
         'topSpenders': ((value['topSpenders'] as Array<any>).map(SpenderAggregateToJSON)),
         'refundedByCurrency': value['refundedByCurrency'] == null ? undefined : ((value['refundedByCurrency'] as Array<any>).map(CurrencyTotalsToJSON)),
         'refundedUserCount': value['refundedUserCount'],
+        'disputesByCurrency': value['disputesByCurrency'] == null ? undefined : ((value['disputesByCurrency'] as Array<any>).map(DisputeTotalsToJSON)),
+        'paymentMethodBreakdown': value['paymentMethodBreakdown'] == null ? undefined : ((value['paymentMethodBreakdown'] as Array<any>).map(PaymentMethodTotalsToJSON)),
         'groupBy': value['groupBy'],
     };
 }

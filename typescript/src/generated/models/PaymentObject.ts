@@ -41,6 +41,13 @@ import {
     PaymentLineItemToJSON,
     PaymentLineItemToJSONTyped,
 } from './PaymentLineItem';
+import type { PaymentDispute } from './PaymentDispute';
+import {
+    PaymentDisputeFromJSON,
+    PaymentDisputeFromJSONTyped,
+    PaymentDisputeToJSON,
+    PaymentDisputeToJSONTyped,
+} from './PaymentDispute';
 import type { StateHistory } from './StateHistory';
 import {
     StateHistoryFromJSON,
@@ -55,6 +62,13 @@ import {
     RefundRecordToJSON,
     RefundRecordToJSONTyped,
 } from './RefundRecord';
+import type { PaymentChargeMethod } from './PaymentChargeMethod';
+import {
+    PaymentChargeMethodFromJSON,
+    PaymentChargeMethodFromJSONTyped,
+    PaymentChargeMethodToJSON,
+    PaymentChargeMethodToJSONTyped,
+} from './PaymentChargeMethod';
 
 /**
  * 
@@ -214,6 +228,18 @@ export interface PaymentObject {
     subscriptionStripeTaxTransactionId?: string | null;
     /**
      * 
+     * @type {PaymentChargeMethod}
+     * @memberof PaymentObject
+     */
+    chargeMethod?: PaymentChargeMethod;
+    /**
+     * 
+     * @type {PaymentDispute}
+     * @memberof PaymentObject
+     */
+    dispute?: PaymentDispute;
+    /**
+     * 
      * @type {string}
      * @memberof PaymentObject
      */
@@ -340,6 +366,8 @@ export function PaymentObjectFromJSONTyped(json: any, ignoreDiscriminator: boole
         'stripeTaxTransactionId': json['stripeTaxTransactionId'] == null ? undefined : json['stripeTaxTransactionId'],
         'subscriptionStripeTaxCalculationId': json['subscriptionStripeTaxCalculationId'] == null ? undefined : json['subscriptionStripeTaxCalculationId'],
         'subscriptionStripeTaxTransactionId': json['subscriptionStripeTaxTransactionId'] == null ? undefined : json['subscriptionStripeTaxTransactionId'],
+        'chargeMethod': json['chargeMethod'] == null ? undefined : PaymentChargeMethodFromJSON(json['chargeMethod']),
+        'dispute': json['dispute'] == null ? undefined : PaymentDisputeFromJSON(json['dispute']),
         'subscriptionId': json['subscriptionId'] == null ? undefined : json['subscriptionId'],
         'subscriptionIds': json['subscriptionIds'],
         'scheduledSubscriptionIds': json['scheduledSubscriptionIds'] == null ? undefined : json['scheduledSubscriptionIds'],
@@ -388,6 +416,8 @@ export function PaymentObjectToJSONTyped(value?: PaymentObject | null, ignoreDis
         'stripeTaxTransactionId': value['stripeTaxTransactionId'],
         'subscriptionStripeTaxCalculationId': value['subscriptionStripeTaxCalculationId'],
         'subscriptionStripeTaxTransactionId': value['subscriptionStripeTaxTransactionId'],
+        'chargeMethod': PaymentChargeMethodToJSON(value['chargeMethod']),
+        'dispute': PaymentDisputeToJSON(value['dispute']),
         'subscriptionId': value['subscriptionId'],
         'subscriptionIds': value['subscriptionIds'],
         'scheduledSubscriptionIds': value['scheduledSubscriptionIds'],

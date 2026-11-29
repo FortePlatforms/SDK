@@ -25,6 +25,8 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.forteplatforms.sdk.generated.model.PaymentAddress;
+import com.forteplatforms.sdk.generated.model.PaymentChargeMethod;
+import com.forteplatforms.sdk.generated.model.PaymentDispute;
 import com.forteplatforms.sdk.generated.model.PaymentLineItem;
 import com.forteplatforms.sdk.generated.model.PaymentMethodType;
 import com.forteplatforms.sdk.generated.model.RefundRecord;
@@ -73,6 +75,8 @@ import com.forteplatforms.sdk.generated.invoker.ApiClient;
   PaymentObject.JSON_PROPERTY_STRIPE_TAX_TRANSACTION_ID,
   PaymentObject.JSON_PROPERTY_SUBSCRIPTION_STRIPE_TAX_CALCULATION_ID,
   PaymentObject.JSON_PROPERTY_SUBSCRIPTION_STRIPE_TAX_TRANSACTION_ID,
+  PaymentObject.JSON_PROPERTY_CHARGE_METHOD,
+  PaymentObject.JSON_PROPERTY_DISPUTE,
   PaymentObject.JSON_PROPERTY_SUBSCRIPTION_ID,
   PaymentObject.JSON_PROPERTY_SUBSCRIPTION_IDS,
   PaymentObject.JSON_PROPERTY_SCHEDULED_SUBSCRIPTION_IDS,
@@ -217,6 +221,14 @@ public class PaymentObject {
 
   public static final String JSON_PROPERTY_SUBSCRIPTION_STRIPE_TAX_TRANSACTION_ID = "subscriptionStripeTaxTransactionId";
   private JsonNullable<String> subscriptionStripeTaxTransactionId = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_CHARGE_METHOD = "chargeMethod";
+  @javax.annotation.Nullable
+  private PaymentChargeMethod chargeMethod;
+
+  public static final String JSON_PROPERTY_DISPUTE = "dispute";
+  @javax.annotation.Nullable
+  private PaymentDispute dispute;
 
   public static final String JSON_PROPERTY_SUBSCRIPTION_ID = "subscriptionId";
   private JsonNullable<String> subscriptionId = JsonNullable.<String>undefined();
@@ -974,6 +986,54 @@ public class PaymentObject {
   }
 
 
+  public PaymentObject chargeMethod(@javax.annotation.Nullable PaymentChargeMethod chargeMethod) {
+    this.chargeMethod = chargeMethod;
+    return this;
+  }
+
+  /**
+   * Get chargeMethod
+   * @return chargeMethod
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CHARGE_METHOD, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public PaymentChargeMethod getChargeMethod() {
+    return chargeMethod;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CHARGE_METHOD, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setChargeMethod(@javax.annotation.Nullable PaymentChargeMethod chargeMethod) {
+    this.chargeMethod = chargeMethod;
+  }
+
+
+  public PaymentObject dispute(@javax.annotation.Nullable PaymentDispute dispute) {
+    this.dispute = dispute;
+    return this;
+  }
+
+  /**
+   * Get dispute
+   * @return dispute
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_DISPUTE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public PaymentDispute getDispute() {
+    return dispute;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DISPUTE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDispute(@javax.annotation.Nullable PaymentDispute dispute) {
+    this.dispute = dispute;
+  }
+
+
   public PaymentObject subscriptionId(@javax.annotation.Nullable String subscriptionId) {
     this.subscriptionId = JsonNullable.<String>of(subscriptionId);
     return this;
@@ -1287,6 +1347,8 @@ public class PaymentObject {
         equalsNullable(this.stripeTaxTransactionId, paymentObject.stripeTaxTransactionId) &&
         equalsNullable(this.subscriptionStripeTaxCalculationId, paymentObject.subscriptionStripeTaxCalculationId) &&
         equalsNullable(this.subscriptionStripeTaxTransactionId, paymentObject.subscriptionStripeTaxTransactionId) &&
+        Objects.equals(this.chargeMethod, paymentObject.chargeMethod) &&
+        Objects.equals(this.dispute, paymentObject.dispute) &&
         equalsNullable(this.subscriptionId, paymentObject.subscriptionId) &&
         Objects.equals(this.subscriptionIds, paymentObject.subscriptionIds) &&
         equalsNullable(this.scheduledSubscriptionIds, paymentObject.scheduledSubscriptionIds) &&
@@ -1304,7 +1366,7 @@ public class PaymentObject {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, projectId, userId, state, subtotalCents, hashCodeNullable(taxCents), hashCodeNullable(taxCalculationStatus), hashCodeNullable(taxCountry), hashCodeNullable(taxState), amountCents, currency, hashCodeNullable(description), lineItems, metadata, customerAddress, shippingAddress, supportedPaymentMethods, stripePaymentIntentId, hashCodeNullable(stripeStatus), hashCodeNullable(lastPaymentErrorMessage), hashCodeNullable(lastPaymentErrorCode), hashCodeNullable(stripeTaxCalculationId), hashCodeNullable(stripeTaxTransactionId), hashCodeNullable(subscriptionStripeTaxCalculationId), hashCodeNullable(subscriptionStripeTaxTransactionId), hashCodeNullable(subscriptionId), subscriptionIds, hashCodeNullable(scheduledSubscriptionIds), hashCodeNullable(subscriptionRenewalTime), stateHistory, refundHistory, createdAt, updatedAt, refundedAmountCents);
+    return Objects.hash(id, projectId, userId, state, subtotalCents, hashCodeNullable(taxCents), hashCodeNullable(taxCalculationStatus), hashCodeNullable(taxCountry), hashCodeNullable(taxState), amountCents, currency, hashCodeNullable(description), lineItems, metadata, customerAddress, shippingAddress, supportedPaymentMethods, stripePaymentIntentId, hashCodeNullable(stripeStatus), hashCodeNullable(lastPaymentErrorMessage), hashCodeNullable(lastPaymentErrorCode), hashCodeNullable(stripeTaxCalculationId), hashCodeNullable(stripeTaxTransactionId), hashCodeNullable(subscriptionStripeTaxCalculationId), hashCodeNullable(subscriptionStripeTaxTransactionId), chargeMethod, dispute, hashCodeNullable(subscriptionId), subscriptionIds, hashCodeNullable(scheduledSubscriptionIds), hashCodeNullable(subscriptionRenewalTime), stateHistory, refundHistory, createdAt, updatedAt, refundedAmountCents);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1343,6 +1405,8 @@ public class PaymentObject {
     sb.append("    stripeTaxTransactionId: ").append(toIndentedString(stripeTaxTransactionId)).append("\n");
     sb.append("    subscriptionStripeTaxCalculationId: ").append(toIndentedString(subscriptionStripeTaxCalculationId)).append("\n");
     sb.append("    subscriptionStripeTaxTransactionId: ").append(toIndentedString(subscriptionStripeTaxTransactionId)).append("\n");
+    sb.append("    chargeMethod: ").append(toIndentedString(chargeMethod)).append("\n");
+    sb.append("    dispute: ").append(toIndentedString(dispute)).append("\n");
     sb.append("    subscriptionId: ").append(toIndentedString(subscriptionId)).append("\n");
     sb.append("    subscriptionIds: ").append(toIndentedString(subscriptionIds)).append("\n");
     sb.append("    scheduledSubscriptionIds: ").append(toIndentedString(scheduledSubscriptionIds)).append("\n");
@@ -1534,6 +1598,16 @@ public class PaymentObject {
     // add `subscriptionStripeTaxTransactionId` to the URL query string
     if (getSubscriptionStripeTaxTransactionId() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%ssubscriptionStripeTaxTransactionId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSubscriptionStripeTaxTransactionId()))));
+    }
+
+    // add `chargeMethod` to the URL query string
+    if (getChargeMethod() != null) {
+      joiner.add(getChargeMethod().toUrlQueryString(prefix + "chargeMethod" + suffix));
+    }
+
+    // add `dispute` to the URL query string
+    if (getDispute() != null) {
+      joiner.add(getDispute().toUrlQueryString(prefix + "dispute" + suffix));
     }
 
     // add `subscriptionId` to the URL query string

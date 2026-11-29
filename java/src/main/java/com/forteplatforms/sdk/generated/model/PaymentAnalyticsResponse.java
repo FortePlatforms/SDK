@@ -26,6 +26,8 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.forteplatforms.sdk.generated.model.CurrencyTotals;
 import com.forteplatforms.sdk.generated.model.CurrencyVolumeSeries;
+import com.forteplatforms.sdk.generated.model.DisputeTotals;
+import com.forteplatforms.sdk.generated.model.PaymentMethodTotals;
 import com.forteplatforms.sdk.generated.model.ProductAggregate;
 import com.forteplatforms.sdk.generated.model.SpenderAggregate;
 import com.forteplatforms.sdk.generated.model.StateCurrencyTotals;
@@ -51,6 +53,8 @@ import com.forteplatforms.sdk.generated.invoker.ApiClient;
   PaymentAnalyticsResponse.JSON_PROPERTY_TOP_SPENDERS,
   PaymentAnalyticsResponse.JSON_PROPERTY_REFUNDED_BY_CURRENCY,
   PaymentAnalyticsResponse.JSON_PROPERTY_REFUNDED_USER_COUNT,
+  PaymentAnalyticsResponse.JSON_PROPERTY_DISPUTES_BY_CURRENCY,
+  PaymentAnalyticsResponse.JSON_PROPERTY_PAYMENT_METHOD_BREAKDOWN,
   PaymentAnalyticsResponse.JSON_PROPERTY_GROUP_BY
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
@@ -94,6 +98,14 @@ public class PaymentAnalyticsResponse {
   public static final String JSON_PROPERTY_REFUNDED_USER_COUNT = "refundedUserCount";
   @javax.annotation.Nullable
   private Long refundedUserCount;
+
+  public static final String JSON_PROPERTY_DISPUTES_BY_CURRENCY = "disputesByCurrency";
+  @javax.annotation.Nullable
+  private List<DisputeTotals> disputesByCurrency = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_PAYMENT_METHOD_BREAKDOWN = "paymentMethodBreakdown";
+  @javax.annotation.Nullable
+  private List<PaymentMethodTotals> paymentMethodBreakdown = new ArrayList<>();
 
   /**
    * Gets or Sets groupBy
@@ -427,6 +439,70 @@ public class PaymentAnalyticsResponse {
   }
 
 
+  public PaymentAnalyticsResponse disputesByCurrency(@javax.annotation.Nullable List<DisputeTotals> disputesByCurrency) {
+    this.disputesByCurrency = disputesByCurrency;
+    return this;
+  }
+
+  public PaymentAnalyticsResponse addDisputesByCurrencyItem(DisputeTotals disputesByCurrencyItem) {
+    if (this.disputesByCurrency == null) {
+      this.disputesByCurrency = new ArrayList<>();
+    }
+    this.disputesByCurrency.add(disputesByCurrencyItem);
+    return this;
+  }
+
+  /**
+   * Get disputesByCurrency
+   * @return disputesByCurrency
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_DISPUTES_BY_CURRENCY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<DisputeTotals> getDisputesByCurrency() {
+    return disputesByCurrency;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DISPUTES_BY_CURRENCY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDisputesByCurrency(@javax.annotation.Nullable List<DisputeTotals> disputesByCurrency) {
+    this.disputesByCurrency = disputesByCurrency;
+  }
+
+
+  public PaymentAnalyticsResponse paymentMethodBreakdown(@javax.annotation.Nullable List<PaymentMethodTotals> paymentMethodBreakdown) {
+    this.paymentMethodBreakdown = paymentMethodBreakdown;
+    return this;
+  }
+
+  public PaymentAnalyticsResponse addPaymentMethodBreakdownItem(PaymentMethodTotals paymentMethodBreakdownItem) {
+    if (this.paymentMethodBreakdown == null) {
+      this.paymentMethodBreakdown = new ArrayList<>();
+    }
+    this.paymentMethodBreakdown.add(paymentMethodBreakdownItem);
+    return this;
+  }
+
+  /**
+   * Get paymentMethodBreakdown
+   * @return paymentMethodBreakdown
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PAYMENT_METHOD_BREAKDOWN, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<PaymentMethodTotals> getPaymentMethodBreakdown() {
+    return paymentMethodBreakdown;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PAYMENT_METHOD_BREAKDOWN, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPaymentMethodBreakdown(@javax.annotation.Nullable List<PaymentMethodTotals> paymentMethodBreakdown) {
+    this.paymentMethodBreakdown = paymentMethodBreakdown;
+  }
+
+
   public PaymentAnalyticsResponse groupBy(@javax.annotation.Nonnull GroupByEnum groupBy) {
     this.groupBy = groupBy;
     return this;
@@ -473,12 +549,14 @@ public class PaymentAnalyticsResponse {
         Objects.equals(this.topSpenders, paymentAnalyticsResponse.topSpenders) &&
         Objects.equals(this.refundedByCurrency, paymentAnalyticsResponse.refundedByCurrency) &&
         Objects.equals(this.refundedUserCount, paymentAnalyticsResponse.refundedUserCount) &&
+        Objects.equals(this.disputesByCurrency, paymentAnalyticsResponse.disputesByCurrency) &&
+        Objects.equals(this.paymentMethodBreakdown, paymentAnalyticsResponse.paymentMethodBreakdown) &&
         Objects.equals(this.groupBy, paymentAnalyticsResponse.groupBy);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(minTime, maxTime, totalPaymentCount, volumeByCurrency, volumeOverTime, byState, topProducts, topSpenders, refundedByCurrency, refundedUserCount, groupBy);
+    return Objects.hash(minTime, maxTime, totalPaymentCount, volumeByCurrency, volumeOverTime, byState, topProducts, topSpenders, refundedByCurrency, refundedUserCount, disputesByCurrency, paymentMethodBreakdown, groupBy);
   }
 
   @Override
@@ -495,6 +573,8 @@ public class PaymentAnalyticsResponse {
     sb.append("    topSpenders: ").append(toIndentedString(topSpenders)).append("\n");
     sb.append("    refundedByCurrency: ").append(toIndentedString(refundedByCurrency)).append("\n");
     sb.append("    refundedUserCount: ").append(toIndentedString(refundedUserCount)).append("\n");
+    sb.append("    disputesByCurrency: ").append(toIndentedString(disputesByCurrency)).append("\n");
+    sb.append("    paymentMethodBreakdown: ").append(toIndentedString(paymentMethodBreakdown)).append("\n");
     sb.append("    groupBy: ").append(toIndentedString(groupBy)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -618,6 +698,26 @@ public class PaymentAnalyticsResponse {
     // add `refundedUserCount` to the URL query string
     if (getRefundedUserCount() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%srefundedUserCount%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRefundedUserCount()))));
+    }
+
+    // add `disputesByCurrency` to the URL query string
+    if (getDisputesByCurrency() != null) {
+      for (int i = 0; i < getDisputesByCurrency().size(); i++) {
+        if (getDisputesByCurrency().get(i) != null) {
+          joiner.add(getDisputesByCurrency().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sdisputesByCurrency%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
+    // add `paymentMethodBreakdown` to the URL query string
+    if (getPaymentMethodBreakdown() != null) {
+      for (int i = 0; i < getPaymentMethodBreakdown().size(); i++) {
+        if (getPaymentMethodBreakdown().get(i) != null) {
+          joiner.add(getPaymentMethodBreakdown().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%spaymentMethodBreakdown%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     // add `groupBy` to the URL query string

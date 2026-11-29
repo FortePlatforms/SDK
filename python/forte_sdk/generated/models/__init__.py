@@ -99,6 +99,7 @@ from forte_sdk.generated.models.currency_volume_series import CurrencyVolumeSeri
 from forte_sdk.generated.models.custom_domain import CustomDomain
 from forte_sdk.generated.models.custom_domain_response import CustomDomainResponse
 from forte_sdk.generated.models.custom_email_template_object import CustomEmailTemplateObject
+from forte_sdk.generated.models.dispute_totals import DisputeTotals
 from forte_sdk.generated.models.dns_record_check import DnsRecordCheck
 from forte_sdk.generated.models.dns_record_requirement import DnsRecordRequirement
 from forte_sdk.generated.models.dns_validation_result import DnsValidationResult
@@ -181,9 +182,12 @@ from forte_sdk.generated.models.password_config import PasswordConfig
 from forte_sdk.generated.models.password_login_request import PasswordLoginRequest
 from forte_sdk.generated.models.payment_address import PaymentAddress
 from forte_sdk.generated.models.payment_analytics_response import PaymentAnalyticsResponse
+from forte_sdk.generated.models.payment_charge_method import PaymentChargeMethod
+from forte_sdk.generated.models.payment_dispute import PaymentDispute
 from forte_sdk.generated.models.payment_filter import PaymentFilter
 from forte_sdk.generated.models.payment_line_item import PaymentLineItem
 from forte_sdk.generated.models.payment_method_object import PaymentMethodObject
+from forte_sdk.generated.models.payment_method_totals import PaymentMethodTotals
 from forte_sdk.generated.models.payment_method_type import PaymentMethodType
 from forte_sdk.generated.models.payment_object import PaymentObject
 from forte_sdk.generated.models.payment_search_request import PaymentSearchRequest

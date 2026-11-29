@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.551"
+__version__ = "1.0.555"
 
 # Define package exports
 __all__ = [
@@ -115,6 +115,7 @@ __all__ = [
     "CustomDomain",
     "CustomDomainResponse",
     "CustomEmailTemplateObject",
+    "DisputeTotals",
     "DnsRecordCheck",
     "DnsRecordRequirement",
     "DnsValidationResult",
@@ -197,9 +198,12 @@ __all__ = [
     "PasswordLoginRequest",
     "PaymentAddress",
     "PaymentAnalyticsResponse",
+    "PaymentChargeMethod",
+    "PaymentDispute",
     "PaymentFilter",
     "PaymentLineItem",
     "PaymentMethodObject",
+    "PaymentMethodTotals",
     "PaymentMethodType",
     "PaymentObject",
     "PaymentSearchRequest",
@@ -402,6 +406,7 @@ from forte_sdk.generated.models.currency_volume_series import CurrencyVolumeSeri
 from forte_sdk.generated.models.custom_domain import CustomDomain as CustomDomain
 from forte_sdk.generated.models.custom_domain_response import CustomDomainResponse as CustomDomainResponse
 from forte_sdk.generated.models.custom_email_template_object import CustomEmailTemplateObject as CustomEmailTemplateObject
+from forte_sdk.generated.models.dispute_totals import DisputeTotals as DisputeTotals
 from forte_sdk.generated.models.dns_record_check import DnsRecordCheck as DnsRecordCheck
 from forte_sdk.generated.models.dns_record_requirement import DnsRecordRequirement as DnsRecordRequirement
 from forte_sdk.generated.models.dns_validation_result import DnsValidationResult as DnsValidationResult
@@ -484,9 +489,12 @@ from forte_sdk.generated.models.password_config import PasswordConfig as Passwor
 from forte_sdk.generated.models.password_login_request import PasswordLoginRequest as PasswordLoginRequest
 from forte_sdk.generated.models.payment_address import PaymentAddress as PaymentAddress
 from forte_sdk.generated.models.payment_analytics_response import PaymentAnalyticsResponse as PaymentAnalyticsResponse
+from forte_sdk.generated.models.payment_charge_method import PaymentChargeMethod as PaymentChargeMethod
+from forte_sdk.generated.models.payment_dispute import PaymentDispute as PaymentDispute
 from forte_sdk.generated.models.payment_filter import PaymentFilter as PaymentFilter
 from forte_sdk.generated.models.payment_line_item import PaymentLineItem as PaymentLineItem
 from forte_sdk.generated.models.payment_method_object import PaymentMethodObject as PaymentMethodObject
+from forte_sdk.generated.models.payment_method_totals import PaymentMethodTotals as PaymentMethodTotals
 from forte_sdk.generated.models.payment_method_type import PaymentMethodType as PaymentMethodType
 from forte_sdk.generated.models.payment_object import PaymentObject as PaymentObject
 from forte_sdk.generated.models.payment_search_request import PaymentSearchRequest as PaymentSearchRequest

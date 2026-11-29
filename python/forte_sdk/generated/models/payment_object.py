@@ -21,6 +21,8 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from forte_sdk.generated.models.payment_address import PaymentAddress
+from forte_sdk.generated.models.payment_charge_method import PaymentChargeMethod
+from forte_sdk.generated.models.payment_dispute import PaymentDispute
 from forte_sdk.generated.models.payment_line_item import PaymentLineItem
 from forte_sdk.generated.models.payment_method_type import PaymentMethodType
 from forte_sdk.generated.models.refund_record import RefundRecord
@@ -59,6 +61,8 @@ class PaymentObject(BaseModel):
     stripe_tax_transaction_id: Optional[StrictStr] = Field(default=None, alias="stripeTaxTransactionId")
     subscription_stripe_tax_calculation_id: Optional[StrictStr] = Field(default=None, alias="subscriptionStripeTaxCalculationId")
     subscription_stripe_tax_transaction_id: Optional[StrictStr] = Field(default=None, alias="subscriptionStripeTaxTransactionId")
+    charge_method: Optional[PaymentChargeMethod] = Field(default=None, alias="chargeMethod")
+    dispute: Optional[PaymentDispute] = None
     subscription_id: Optional[StrictStr] = Field(default=None, alias="subscriptionId")
     subscription_ids: List[StrictStr] = Field(alias="subscriptionIds")
     scheduled_subscription_ids: Optional[List[StrictStr]] = Field(default=None, alias="scheduledSubscriptionIds")
@@ -68,7 +72,7 @@ class PaymentObject(BaseModel):
     created_at: datetime = Field(alias="createdAt")
     updated_at: Optional[datetime] = Field(default=None, alias="updatedAt")
     refunded_amount_cents: Optional[StrictInt] = Field(default=None, alias="refundedAmountCents")
-    __properties: ClassVar[List[str]] = ["id", "projectId", "userId", "state", "subtotalCents", "taxCents", "taxCalculationStatus", "taxCountry", "taxState", "amountCents", "currency", "description", "lineItems", "metadata", "customerAddress", "shippingAddress", "supportedPaymentMethods", "stripePaymentIntentId", "stripeStatus", "lastPaymentErrorMessage", "lastPaymentErrorCode", "stripeTaxCalculationId", "stripeTaxTransactionId", "subscriptionStripeTaxCalculationId", "subscriptionStripeTaxTransactionId", "subscriptionId", "subscriptionIds", "scheduledSubscriptionIds", "subscriptionRenewalTime", "stateHistory", "refundHistory", "createdAt", "updatedAt", "refundedAmountCents"]
+    __properties: ClassVar[List[str]] = ["id", "projectId", "userId", "state", "subtotalCents", "taxCents", "taxCalculationStatus", "taxCountry", "taxState", "amountCents", "currency", "description", "lineItems", "metadata", "customerAddress", "shippingAddress", "supportedPaymentMethods", "stripePaymentIntentId", "stripeStatus", "lastPaymentErrorMessage", "lastPaymentErrorCode", "stripeTaxCalculationId", "stripeTaxTransactionId", "subscriptionStripeTaxCalculationId", "subscriptionStripeTaxTransactionId", "chargeMethod", "dispute", "subscriptionId", "subscriptionIds", "scheduledSubscriptionIds", "subscriptionRenewalTime", "stateHistory", "refundHistory", "createdAt", "updatedAt", "refundedAmountCents"]
 
     @field_validator('state')
     def state_validate_enum(cls, value):
@@ -129,6 +133,12 @@ class PaymentObject(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of shipping_address
         if self.shipping_address:
             _dict['shippingAddress'] = self.shipping_address.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of charge_method
+        if self.charge_method:
+            _dict['chargeMethod'] = self.charge_method.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of dispute
+        if self.dispute:
+            _dict['dispute'] = self.dispute.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in state_history (list)
         _items = []
         if self.state_history:
@@ -255,6 +265,8 @@ class PaymentObject(BaseModel):
             "stripeTaxTransactionId": obj.get("stripeTaxTransactionId"),
             "subscriptionStripeTaxCalculationId": obj.get("subscriptionStripeTaxCalculationId"),
             "subscriptionStripeTaxTransactionId": obj.get("subscriptionStripeTaxTransactionId"),
+            "chargeMethod": PaymentChargeMethod.from_dict(obj["chargeMethod"]) if obj.get("chargeMethod") is not None else None,
+            "dispute": PaymentDispute.from_dict(obj["dispute"]) if obj.get("dispute") is not None else None,
             "subscriptionId": obj.get("subscriptionId"),
             "subscriptionIds": obj.get("subscriptionIds"),
             "scheduledSubscriptionIds": obj.get("scheduledSubscriptionIds"),

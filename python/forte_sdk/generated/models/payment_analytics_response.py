@@ -22,6 +22,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_v
 from typing import Any, ClassVar, Dict, List, Optional
 from forte_sdk.generated.models.currency_totals import CurrencyTotals
 from forte_sdk.generated.models.currency_volume_series import CurrencyVolumeSeries
+from forte_sdk.generated.models.dispute_totals import DisputeTotals
+from forte_sdk.generated.models.payment_method_totals import PaymentMethodTotals
 from forte_sdk.generated.models.product_aggregate import ProductAggregate
 from forte_sdk.generated.models.spender_aggregate import SpenderAggregate
 from forte_sdk.generated.models.state_currency_totals import StateCurrencyTotals
@@ -43,8 +45,10 @@ class PaymentAnalyticsResponse(BaseModel):
     top_spenders: List[SpenderAggregate] = Field(alias="topSpenders")
     refunded_by_currency: Optional[List[CurrencyTotals]] = Field(default=None, alias="refundedByCurrency")
     refunded_user_count: Optional[StrictInt] = Field(default=None, alias="refundedUserCount")
+    disputes_by_currency: Optional[List[DisputeTotals]] = Field(default=None, alias="disputesByCurrency")
+    payment_method_breakdown: Optional[List[PaymentMethodTotals]] = Field(default=None, alias="paymentMethodBreakdown")
     group_by: StrictStr = Field(alias="groupBy")
-    __properties: ClassVar[List[str]] = ["minTime", "maxTime", "totalPaymentCount", "volumeByCurrency", "volumeOverTime", "byState", "topProducts", "topSpenders", "refundedByCurrency", "refundedUserCount", "groupBy"]
+    __properties: ClassVar[List[str]] = ["minTime", "maxTime", "totalPaymentCount", "volumeByCurrency", "volumeOverTime", "byState", "topProducts", "topSpenders", "refundedByCurrency", "refundedUserCount", "disputesByCurrency", "paymentMethodBreakdown", "groupBy"]
 
     @field_validator('group_by')
     def group_by_validate_enum(cls, value):
@@ -134,6 +138,20 @@ class PaymentAnalyticsResponse(BaseModel):
                 if _item_refunded_by_currency:
                     _items.append(_item_refunded_by_currency.to_dict())
             _dict['refundedByCurrency'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in disputes_by_currency (list)
+        _items = []
+        if self.disputes_by_currency:
+            for _item_disputes_by_currency in self.disputes_by_currency:
+                if _item_disputes_by_currency:
+                    _items.append(_item_disputes_by_currency.to_dict())
+            _dict['disputesByCurrency'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in payment_method_breakdown (list)
+        _items = []
+        if self.payment_method_breakdown:
+            for _item_payment_method_breakdown in self.payment_method_breakdown:
+                if _item_payment_method_breakdown:
+                    _items.append(_item_payment_method_breakdown.to_dict())
+            _dict['paymentMethodBreakdown'] = _items
         return _dict
 
     @classmethod
@@ -156,6 +174,8 @@ class PaymentAnalyticsResponse(BaseModel):
             "topSpenders": [SpenderAggregate.from_dict(_item) for _item in obj["topSpenders"]] if obj.get("topSpenders") is not None else None,
             "refundedByCurrency": [CurrencyTotals.from_dict(_item) for _item in obj["refundedByCurrency"]] if obj.get("refundedByCurrency") is not None else None,
             "refundedUserCount": obj.get("refundedUserCount"),
+            "disputesByCurrency": [DisputeTotals.from_dict(_item) for _item in obj["disputesByCurrency"]] if obj.get("disputesByCurrency") is not None else None,
+            "paymentMethodBreakdown": [PaymentMethodTotals.from_dict(_item) for _item in obj["paymentMethodBreakdown"]] if obj.get("paymentMethodBreakdown") is not None else None,
             "groupBy": obj.get("groupBy")
         })
         return _obj
