@@ -20,6 +20,13 @@ import {
     PaymentDisputeObjectToJSON,
     PaymentDisputeObjectToJSONTyped,
 } from './PaymentDisputeObject';
+import type { PaymentDisputeEvidence } from './PaymentDisputeEvidence';
+import {
+    PaymentDisputeEvidenceFromJSON,
+    PaymentDisputeEvidenceFromJSONTyped,
+    PaymentDisputeEvidenceToJSON,
+    PaymentDisputeEvidenceToJSONTyped,
+} from './PaymentDisputeEvidence';
 import type { PaymentObject } from './PaymentObject';
 import {
     PaymentObjectFromJSON,
@@ -58,6 +65,12 @@ export interface GetPaymentDisputeResponse {
      * @memberof GetPaymentDisputeResponse
      */
     customerEmail?: string | null;
+    /**
+     * 
+     * @type {PaymentDisputeEvidence}
+     * @memberof GetPaymentDisputeResponse
+     */
+    suggestedEvidence?: PaymentDisputeEvidence;
 }
 
 /**
@@ -83,6 +96,7 @@ export function GetPaymentDisputeResponseFromJSONTyped(json: any, ignoreDiscrimi
         'payment': PaymentObjectFromJSON(json['payment']),
         'customerName': json['customerName'] == null ? undefined : json['customerName'],
         'customerEmail': json['customerEmail'] == null ? undefined : json['customerEmail'],
+        'suggestedEvidence': json['suggestedEvidence'] == null ? undefined : PaymentDisputeEvidenceFromJSON(json['suggestedEvidence']),
     };
 }
 
@@ -101,6 +115,7 @@ export function GetPaymentDisputeResponseToJSONTyped(value?: GetPaymentDisputeRe
         'payment': PaymentObjectToJSON(value['payment']),
         'customerName': value['customerName'],
         'customerEmail': value['customerEmail'],
+        'suggestedEvidence': PaymentDisputeEvidenceToJSON(value['suggestedEvidence']),
     };
 }
 

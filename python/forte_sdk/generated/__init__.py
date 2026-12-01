@@ -14,12 +14,13 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.558"
+__version__ = "1.0.562"
 
 # Define package exports
 __all__ = [
     "PaymentDisputesServerApi",
     "ProjectsServerApi",
+    "UserPurchaseLocksServerApi",
     "UsersServerApi",
     "ApiResponse",
     "ApiClient",
@@ -111,6 +112,8 @@ __all__ = [
     "CreateSubscriptionRequest",
     "CreateSubscriptionResponse",
     "CreateUserInviteRequest",
+    "CreateUserPurchaseLockRequest",
+    "CreateUserPurchaseLockResponse",
     "CreateWebAppRequest",
     "CreateWebAppRestartResponse",
     "CurrencyTotals",
@@ -119,6 +122,7 @@ __all__ = [
     "CustomDomainResponse",
     "CustomEmailTemplateObject",
     "DeletePaymentDisputeResponse",
+    "DeleteUserPurchaseLockResponse",
     "DisputeTotals",
     "DnsRecordCheck",
     "DnsRecordRequirement",
@@ -304,6 +308,7 @@ __all__ = [
     "UserActionLogObject",
     "UserMetricsResponse",
     "UserObject",
+    "UserPurchaseLock",
     "UserRiskSignalType",
     "UserRiskSignals",
     "UtilizationDataPoint",
@@ -319,6 +324,7 @@ __all__ = [
 # import apis into sdk package
 from forte_sdk.generated.api.payment_disputes_server_api import PaymentDisputesServerApi as PaymentDisputesServerApi
 from forte_sdk.generated.api.projects_server_api import ProjectsServerApi as ProjectsServerApi
+from forte_sdk.generated.api.user_purchase_locks_server_api import UserPurchaseLocksServerApi as UserPurchaseLocksServerApi
 from forte_sdk.generated.api.users_server_api import UsersServerApi as UsersServerApi
 
 # import ApiClient
@@ -414,6 +420,8 @@ from forte_sdk.generated.models.create_subscription_preview_response import Crea
 from forte_sdk.generated.models.create_subscription_request import CreateSubscriptionRequest as CreateSubscriptionRequest
 from forte_sdk.generated.models.create_subscription_response import CreateSubscriptionResponse as CreateSubscriptionResponse
 from forte_sdk.generated.models.create_user_invite_request import CreateUserInviteRequest as CreateUserInviteRequest
+from forte_sdk.generated.models.create_user_purchase_lock_request import CreateUserPurchaseLockRequest as CreateUserPurchaseLockRequest
+from forte_sdk.generated.models.create_user_purchase_lock_response import CreateUserPurchaseLockResponse as CreateUserPurchaseLockResponse
 from forte_sdk.generated.models.create_web_app_request import CreateWebAppRequest as CreateWebAppRequest
 from forte_sdk.generated.models.create_web_app_restart_response import CreateWebAppRestartResponse as CreateWebAppRestartResponse
 from forte_sdk.generated.models.currency_totals import CurrencyTotals as CurrencyTotals
@@ -422,6 +430,7 @@ from forte_sdk.generated.models.custom_domain import CustomDomain as CustomDomai
 from forte_sdk.generated.models.custom_domain_response import CustomDomainResponse as CustomDomainResponse
 from forte_sdk.generated.models.custom_email_template_object import CustomEmailTemplateObject as CustomEmailTemplateObject
 from forte_sdk.generated.models.delete_payment_dispute_response import DeletePaymentDisputeResponse as DeletePaymentDisputeResponse
+from forte_sdk.generated.models.delete_user_purchase_lock_response import DeleteUserPurchaseLockResponse as DeleteUserPurchaseLockResponse
 from forte_sdk.generated.models.dispute_totals import DisputeTotals as DisputeTotals
 from forte_sdk.generated.models.dns_record_check import DnsRecordCheck as DnsRecordCheck
 from forte_sdk.generated.models.dns_record_requirement import DnsRecordRequirement as DnsRecordRequirement
@@ -607,6 +616,7 @@ from forte_sdk.generated.models.update_web_app_response import UpdateWebAppRespo
 from forte_sdk.generated.models.user_action_log_object import UserActionLogObject as UserActionLogObject
 from forte_sdk.generated.models.user_metrics_response import UserMetricsResponse as UserMetricsResponse
 from forte_sdk.generated.models.user_object import UserObject as UserObject
+from forte_sdk.generated.models.user_purchase_lock import UserPurchaseLock as UserPurchaseLock
 from forte_sdk.generated.models.user_risk_signal_type import UserRiskSignalType as UserRiskSignalType
 from forte_sdk.generated.models.user_risk_signals import UserRiskSignals as UserRiskSignals
 from forte_sdk.generated.models.utilization_data_point import UtilizationDataPoint as UtilizationDataPoint

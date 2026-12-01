@@ -27,6 +27,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.forteplatforms.sdk.generated.model.ContactMethod;
 import com.forteplatforms.sdk.generated.model.MfaMethod;
+import com.forteplatforms.sdk.generated.model.UserPurchaseLock;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -64,6 +65,7 @@ import com.forteplatforms.sdk.generated.invoker.ApiClient;
   UserObject.JSON_PROPERTY_PASSWORD_RESET_LAST_REQUESTED_AT,
   UserObject.JSON_PROPERTY_MFA_METHODS,
   UserObject.JSON_PROPERTY_BACKUP_CODES_GENERATED_AT,
+  UserObject.JSON_PROPERTY_PURCHASE_LOCK,
   UserObject.JSON_PROPERTY_HAS_PASSWORD,
   UserObject.JSON_PROPERTY_REMAINING_BACKUP_CODE_COUNT
 })
@@ -165,6 +167,10 @@ public class UserObject {
 
   public static final String JSON_PROPERTY_BACKUP_CODES_GENERATED_AT = "backupCodesGeneratedAt";
   private JsonNullable<OffsetDateTime> backupCodesGeneratedAt = JsonNullable.<OffsetDateTime>undefined();
+
+  public static final String JSON_PROPERTY_PURCHASE_LOCK = "purchaseLock";
+  @javax.annotation.Nullable
+  private UserPurchaseLock purchaseLock;
 
   public static final String JSON_PROPERTY_HAS_PASSWORD = "hasPassword";
   @javax.annotation.Nullable
@@ -686,6 +692,30 @@ public class UserObject {
   }
 
 
+  public UserObject purchaseLock(@javax.annotation.Nullable UserPurchaseLock purchaseLock) {
+    this.purchaseLock = purchaseLock;
+    return this;
+  }
+
+  /**
+   * Get purchaseLock
+   * @return purchaseLock
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PURCHASE_LOCK, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UserPurchaseLock getPurchaseLock() {
+    return purchaseLock;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PURCHASE_LOCK, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPurchaseLock(@javax.annotation.Nullable UserPurchaseLock purchaseLock) {
+    this.purchaseLock = purchaseLock;
+  }
+
+
   public UserObject hasPassword(@javax.annotation.Nullable Boolean hasPassword) {
     this.hasPassword = hasPassword;
     return this;
@@ -763,6 +793,7 @@ public class UserObject {
         equalsNullable(this.passwordResetLastRequestedAt, userObject.passwordResetLastRequestedAt) &&
         equalsNullable(this.mfaMethods, userObject.mfaMethods) &&
         equalsNullable(this.backupCodesGeneratedAt, userObject.backupCodesGeneratedAt) &&
+        Objects.equals(this.purchaseLock, userObject.purchaseLock) &&
         Objects.equals(this.hasPassword, userObject.hasPassword) &&
         Objects.equals(this.remainingBackupCodeCount, userObject.remainingBackupCodeCount);
   }
@@ -773,7 +804,7 @@ public class UserObject {
 
   @Override
   public int hashCode() {
-    return Objects.hash(userId, hashCodeNullable(fullName), projectId, roles, createdAt, updatedAt, lastActivityAt, customMetadataAttributes, hashCodeNullable(stripeCustomerId), contactMethods, hashCodeNullable(welcomeMessageSent), hashCodeNullable(invitedByUserId), state, hashCodeNullable(passwordSetAt), hashCodeNullable(passwordResetLastRequestedAt), hashCodeNullable(mfaMethods), hashCodeNullable(backupCodesGeneratedAt), hasPassword, remainingBackupCodeCount);
+    return Objects.hash(userId, hashCodeNullable(fullName), projectId, roles, createdAt, updatedAt, lastActivityAt, customMetadataAttributes, hashCodeNullable(stripeCustomerId), contactMethods, hashCodeNullable(welcomeMessageSent), hashCodeNullable(invitedByUserId), state, hashCodeNullable(passwordSetAt), hashCodeNullable(passwordResetLastRequestedAt), hashCodeNullable(mfaMethods), hashCodeNullable(backupCodesGeneratedAt), purchaseLock, hasPassword, remainingBackupCodeCount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -804,6 +835,7 @@ public class UserObject {
     sb.append("    passwordResetLastRequestedAt: ").append(toIndentedString(passwordResetLastRequestedAt)).append("\n");
     sb.append("    mfaMethods: ").append(toIndentedString(mfaMethods)).append("\n");
     sb.append("    backupCodesGeneratedAt: ").append(toIndentedString(backupCodesGeneratedAt)).append("\n");
+    sb.append("    purchaseLock: ").append(toIndentedString(purchaseLock)).append("\n");
     sb.append("    hasPassword: ").append(toIndentedString(hasPassword)).append("\n");
     sb.append("    remainingBackupCodeCount: ").append(toIndentedString(remainingBackupCodeCount)).append("\n");
     sb.append("}");
@@ -953,6 +985,11 @@ public class UserObject {
     // add `backupCodesGeneratedAt` to the URL query string
     if (getBackupCodesGeneratedAt() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sbackupCodesGeneratedAt%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getBackupCodesGeneratedAt()))));
+    }
+
+    // add `purchaseLock` to the URL query string
+    if (getPurchaseLock() != null) {
+      joiner.add(getPurchaseLock().toUrlQueryString(prefix + "purchaseLock" + suffix));
     }
 
     // add `hasPassword` to the URL query string

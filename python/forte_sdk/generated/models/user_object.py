@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from forte_sdk.generated.models.contact_method import ContactMethod
 from forte_sdk.generated.models.mfa_method import MfaMethod
+from forte_sdk.generated.models.user_purchase_lock import UserPurchaseLock
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -48,9 +49,10 @@ class UserObject(BaseModel):
     password_reset_last_requested_at: Optional[datetime] = Field(default=None, alias="passwordResetLastRequestedAt")
     mfa_methods: Optional[List[MfaMethod]] = Field(default=None, alias="mfaMethods")
     backup_codes_generated_at: Optional[datetime] = Field(default=None, alias="backupCodesGeneratedAt")
+    purchase_lock: Optional[UserPurchaseLock] = Field(default=None, alias="purchaseLock")
     has_password: Optional[StrictBool] = Field(default=None, alias="hasPassword")
     remaining_backup_code_count: Optional[StrictInt] = Field(default=None, alias="remainingBackupCodeCount")
-    __properties: ClassVar[List[str]] = ["userId", "fullName", "projectId", "roles", "createdAt", "updatedAt", "lastActivityAt", "customMetadataAttributes", "stripeCustomerId", "contactMethods", "welcomeMessageSent", "invitedByUserId", "state", "passwordSetAt", "passwordResetLastRequestedAt", "mfaMethods", "backupCodesGeneratedAt", "hasPassword", "remainingBackupCodeCount"]
+    __properties: ClassVar[List[str]] = ["userId", "fullName", "projectId", "roles", "createdAt", "updatedAt", "lastActivityAt", "customMetadataAttributes", "stripeCustomerId", "contactMethods", "welcomeMessageSent", "invitedByUserId", "state", "passwordSetAt", "passwordResetLastRequestedAt", "mfaMethods", "backupCodesGeneratedAt", "purchaseLock", "hasPassword", "remainingBackupCodeCount"]
 
     @field_validator('state')
     def state_validate_enum(cls, value):
@@ -112,6 +114,9 @@ class UserObject(BaseModel):
                 if _item_mfa_methods:
                     _items.append(_item_mfa_methods.to_dict())
             _dict['mfaMethods'] = _items
+        # override the default output from pydantic by calling `to_dict()` of purchase_lock
+        if self.purchase_lock:
+            _dict['purchaseLock'] = self.purchase_lock.to_dict()
         # set to None if full_name (nullable) is None
         # and model_fields_set contains the field
         if self.full_name is None and "full_name" in self.model_fields_set:
@@ -181,6 +186,7 @@ class UserObject(BaseModel):
             "passwordResetLastRequestedAt": obj.get("passwordResetLastRequestedAt"),
             "mfaMethods": [MfaMethod.from_dict(_item) for _item in obj["mfaMethods"]] if obj.get("mfaMethods") is not None else None,
             "backupCodesGeneratedAt": obj.get("backupCodesGeneratedAt"),
+            "purchaseLock": UserPurchaseLock.from_dict(obj["purchaseLock"]) if obj.get("purchaseLock") is not None else None,
             "hasPassword": obj.get("hasPassword"),
             "remainingBackupCodeCount": obj.get("remainingBackupCodeCount")
         })

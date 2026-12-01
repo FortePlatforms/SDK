@@ -39,6 +39,7 @@ class PaymentDisputeObject(BaseModel):
     status: StrictStr
     status_group: StrictStr = Field(alias="statusGroup")
     inquiry: StrictBool
+    resolved_by_refund_at: Optional[datetime] = Field(default=None, alias="resolvedByRefundAt")
     reason: StrictStr
     amount_cents: StrictInt = Field(alias="amountCents")
     currency: StrictStr
@@ -49,7 +50,7 @@ class PaymentDisputeObject(BaseModel):
     created_at: datetime = Field(alias="createdAt")
     submitted_at: Optional[datetime] = Field(default=None, alias="submittedAt")
     closed_at: Optional[datetime] = Field(default=None, alias="closedAt")
-    __properties: ClassVar[List[str]] = ["disputeId", "projectId", "paymentId", "userId", "accountId", "sandbox", "status", "statusGroup", "inquiry", "reason", "amountCents", "currency", "evidenceDueBy", "submissionCount", "evidence", "evidenceFiles", "createdAt", "submittedAt", "closedAt"]
+    __properties: ClassVar[List[str]] = ["disputeId", "projectId", "paymentId", "userId", "accountId", "sandbox", "status", "statusGroup", "inquiry", "resolvedByRefundAt", "reason", "amountCents", "currency", "evidenceDueBy", "submissionCount", "evidence", "evidenceFiles", "createdAt", "submittedAt", "closedAt"]
 
     @field_validator('status_group')
     def status_group_validate_enum(cls, value):
@@ -107,6 +108,11 @@ class PaymentDisputeObject(BaseModel):
                 if _item_evidence_files:
                     _items.append(_item_evidence_files.to_dict())
             _dict['evidenceFiles'] = _items
+        # set to None if resolved_by_refund_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.resolved_by_refund_at is None and "resolved_by_refund_at" in self.model_fields_set:
+            _dict['resolvedByRefundAt'] = None
+
         # set to None if evidence_due_by (nullable) is None
         # and model_fields_set contains the field
         if self.evidence_due_by is None and "evidence_due_by" in self.model_fields_set:
@@ -143,6 +149,7 @@ class PaymentDisputeObject(BaseModel):
             "status": obj.get("status"),
             "statusGroup": obj.get("statusGroup"),
             "inquiry": obj.get("inquiry"),
+            "resolvedByRefundAt": obj.get("resolvedByRefundAt"),
             "reason": obj.get("reason"),
             "amountCents": obj.get("amountCents"),
             "currency": obj.get("currency"),

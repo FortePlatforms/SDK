@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from forte_sdk.generated.models.payment_dispute_evidence import PaymentDisputeEvidence
 from forte_sdk.generated.models.payment_dispute_object import PaymentDisputeObject
 from forte_sdk.generated.models.payment_object import PaymentObject
 from typing import Optional, Set
@@ -33,7 +34,8 @@ class GetPaymentDisputeResponse(BaseModel):
     payment: PaymentObject
     customer_name: Optional[StrictStr] = Field(default=None, alias="customerName")
     customer_email: Optional[StrictStr] = Field(default=None, alias="customerEmail")
-    __properties: ClassVar[List[str]] = ["dispute", "payment", "customerName", "customerEmail"]
+    suggested_evidence: Optional[PaymentDisputeEvidence] = Field(default=None, alias="suggestedEvidence")
+    __properties: ClassVar[List[str]] = ["dispute", "payment", "customerName", "customerEmail", "suggestedEvidence"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +82,9 @@ class GetPaymentDisputeResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of payment
         if self.payment:
             _dict['payment'] = self.payment.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of suggested_evidence
+        if self.suggested_evidence:
+            _dict['suggestedEvidence'] = self.suggested_evidence.to_dict()
         # set to None if customer_name (nullable) is None
         # and model_fields_set contains the field
         if self.customer_name is None and "customer_name" in self.model_fields_set:
@@ -105,7 +110,8 @@ class GetPaymentDisputeResponse(BaseModel):
             "dispute": PaymentDisputeObject.from_dict(obj["dispute"]) if obj.get("dispute") is not None else None,
             "payment": PaymentObject.from_dict(obj["payment"]) if obj.get("payment") is not None else None,
             "customerName": obj.get("customerName"),
-            "customerEmail": obj.get("customerEmail")
+            "customerEmail": obj.get("customerEmail"),
+            "suggestedEvidence": PaymentDisputeEvidence.from_dict(obj["suggestedEvidence"]) if obj.get("suggestedEvidence") is not None else None
         })
         return _obj
 

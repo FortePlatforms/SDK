@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UserPurchaseLock } from './UserPurchaseLock';
+import {
+    UserPurchaseLockFromJSON,
+    UserPurchaseLockFromJSONTyped,
+    UserPurchaseLockToJSON,
+    UserPurchaseLockToJSONTyped,
+} from './UserPurchaseLock';
 import type { ContactMethod } from './ContactMethod';
 import {
     ContactMethodFromJSON,
@@ -138,6 +145,12 @@ export interface UserObject {
     backupCodesGeneratedAt?: Date | null;
     /**
      * 
+     * @type {UserPurchaseLock}
+     * @memberof UserObject
+     */
+    purchaseLock?: UserPurchaseLock;
+    /**
+     * 
      * @type {boolean}
      * @memberof UserObject
      */
@@ -202,6 +215,7 @@ export function UserObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'passwordResetLastRequestedAt': json['passwordResetLastRequestedAt'] == null ? undefined : (new Date(json['passwordResetLastRequestedAt'])),
         'mfaMethods': json['mfaMethods'] == null ? undefined : ((json['mfaMethods'] as Array<any>).map(MfaMethodFromJSON)),
         'backupCodesGeneratedAt': json['backupCodesGeneratedAt'] == null ? undefined : (new Date(json['backupCodesGeneratedAt'])),
+        'purchaseLock': json['purchaseLock'] == null ? undefined : UserPurchaseLockFromJSON(json['purchaseLock']),
         'hasPassword': json['hasPassword'] == null ? undefined : json['hasPassword'],
         'remainingBackupCodeCount': json['remainingBackupCodeCount'] == null ? undefined : json['remainingBackupCodeCount'],
     };
@@ -235,6 +249,7 @@ export function UserObjectToJSONTyped(value?: UserObject | null, ignoreDiscrimin
         'passwordResetLastRequestedAt': value['passwordResetLastRequestedAt'] == null ? value['passwordResetLastRequestedAt'] : value['passwordResetLastRequestedAt'].toISOString(),
         'mfaMethods': value['mfaMethods'] == null ? undefined : ((value['mfaMethods'] as Array<any>).map(MfaMethodToJSON)),
         'backupCodesGeneratedAt': value['backupCodesGeneratedAt'] == null ? value['backupCodesGeneratedAt'] : value['backupCodesGeneratedAt'].toISOString(),
+        'purchaseLock': UserPurchaseLockToJSON(value['purchaseLock']),
         'hasPassword': value['hasPassword'],
         'remainingBackupCodeCount': value['remainingBackupCodeCount'],
     };

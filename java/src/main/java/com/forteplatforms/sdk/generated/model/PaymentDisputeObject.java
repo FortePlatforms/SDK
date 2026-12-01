@@ -51,6 +51,7 @@ import com.forteplatforms.sdk.generated.invoker.ApiClient;
   PaymentDisputeObject.JSON_PROPERTY_STATUS,
   PaymentDisputeObject.JSON_PROPERTY_STATUS_GROUP,
   PaymentDisputeObject.JSON_PROPERTY_INQUIRY,
+  PaymentDisputeObject.JSON_PROPERTY_RESOLVED_BY_REFUND_AT,
   PaymentDisputeObject.JSON_PROPERTY_REASON,
   PaymentDisputeObject.JSON_PROPERTY_AMOUNT_CENTS,
   PaymentDisputeObject.JSON_PROPERTY_CURRENCY,
@@ -136,6 +137,9 @@ public class PaymentDisputeObject {
   public static final String JSON_PROPERTY_INQUIRY = "inquiry";
   @javax.annotation.Nonnull
   private Boolean inquiry;
+
+  public static final String JSON_PROPERTY_RESOLVED_BY_REFUND_AT = "resolvedByRefundAt";
+  private JsonNullable<OffsetDateTime> resolvedByRefundAt = JsonNullable.<OffsetDateTime>undefined();
 
   public static final String JSON_PROPERTY_REASON = "reason";
   @javax.annotation.Nonnull
@@ -390,6 +394,38 @@ public class PaymentDisputeObject {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setInquiry(@javax.annotation.Nonnull Boolean inquiry) {
     this.inquiry = inquiry;
+  }
+
+
+  public PaymentDisputeObject resolvedByRefundAt(@javax.annotation.Nullable OffsetDateTime resolvedByRefundAt) {
+    this.resolvedByRefundAt = JsonNullable.<OffsetDateTime>of(resolvedByRefundAt);
+    return this;
+  }
+
+  /**
+   * Get resolvedByRefundAt
+   * @return resolvedByRefundAt
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+  public OffsetDateTime getResolvedByRefundAt() {
+        return resolvedByRefundAt.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_RESOLVED_BY_REFUND_AT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<OffsetDateTime> getResolvedByRefundAt_JsonNullable() {
+    return resolvedByRefundAt;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_RESOLVED_BY_REFUND_AT)
+  public void setResolvedByRefundAt_JsonNullable(JsonNullable<OffsetDateTime> resolvedByRefundAt) {
+    this.resolvedByRefundAt = resolvedByRefundAt;
+  }
+
+  public void setResolvedByRefundAt(@javax.annotation.Nullable OffsetDateTime resolvedByRefundAt) {
+    this.resolvedByRefundAt = JsonNullable.<OffsetDateTime>of(resolvedByRefundAt);
   }
 
 
@@ -686,6 +722,7 @@ public class PaymentDisputeObject {
         Objects.equals(this.status, paymentDisputeObject.status) &&
         Objects.equals(this.statusGroup, paymentDisputeObject.statusGroup) &&
         Objects.equals(this.inquiry, paymentDisputeObject.inquiry) &&
+        equalsNullable(this.resolvedByRefundAt, paymentDisputeObject.resolvedByRefundAt) &&
         Objects.equals(this.reason, paymentDisputeObject.reason) &&
         Objects.equals(this.amountCents, paymentDisputeObject.amountCents) &&
         Objects.equals(this.currency, paymentDisputeObject.currency) &&
@@ -704,7 +741,7 @@ public class PaymentDisputeObject {
 
   @Override
   public int hashCode() {
-    return Objects.hash(disputeId, projectId, paymentId, userId, accountId, sandbox, status, statusGroup, inquiry, reason, amountCents, currency, hashCodeNullable(evidenceDueBy), submissionCount, evidence, evidenceFiles, createdAt, hashCodeNullable(submittedAt), hashCodeNullable(closedAt));
+    return Objects.hash(disputeId, projectId, paymentId, userId, accountId, sandbox, status, statusGroup, inquiry, hashCodeNullable(resolvedByRefundAt), reason, amountCents, currency, hashCodeNullable(evidenceDueBy), submissionCount, evidence, evidenceFiles, createdAt, hashCodeNullable(submittedAt), hashCodeNullable(closedAt));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -727,6 +764,7 @@ public class PaymentDisputeObject {
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    statusGroup: ").append(toIndentedString(statusGroup)).append("\n");
     sb.append("    inquiry: ").append(toIndentedString(inquiry)).append("\n");
+    sb.append("    resolvedByRefundAt: ").append(toIndentedString(resolvedByRefundAt)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    amountCents: ").append(toIndentedString(amountCents)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
@@ -824,6 +862,11 @@ public class PaymentDisputeObject {
     // add `inquiry` to the URL query string
     if (getInquiry() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sinquiry%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInquiry()))));
+    }
+
+    // add `resolvedByRefundAt` to the URL query string
+    if (getResolvedByRefundAt() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sresolvedByRefundAt%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getResolvedByRefundAt()))));
     }
 
     // add `reason` to the URL query string

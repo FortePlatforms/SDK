@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.forteplatforms.sdk.generated.model.PaymentDisputeEvidence;
 import com.forteplatforms.sdk.generated.model.PaymentDisputeObject;
 import com.forteplatforms.sdk.generated.model.PaymentObject;
 import java.util.Arrays;
@@ -42,7 +43,8 @@ import com.forteplatforms.sdk.generated.invoker.ApiClient;
   GetPaymentDisputeResponse.JSON_PROPERTY_DISPUTE,
   GetPaymentDisputeResponse.JSON_PROPERTY_PAYMENT,
   GetPaymentDisputeResponse.JSON_PROPERTY_CUSTOMER_NAME,
-  GetPaymentDisputeResponse.JSON_PROPERTY_CUSTOMER_EMAIL
+  GetPaymentDisputeResponse.JSON_PROPERTY_CUSTOMER_EMAIL,
+  GetPaymentDisputeResponse.JSON_PROPERTY_SUGGESTED_EVIDENCE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class GetPaymentDisputeResponse {
@@ -59,6 +61,10 @@ public class GetPaymentDisputeResponse {
 
   public static final String JSON_PROPERTY_CUSTOMER_EMAIL = "customerEmail";
   private JsonNullable<String> customerEmail = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_SUGGESTED_EVIDENCE = "suggestedEvidence";
+  @javax.annotation.Nullable
+  private PaymentDisputeEvidence suggestedEvidence;
 
   public GetPaymentDisputeResponse() { 
   }
@@ -175,6 +181,30 @@ public class GetPaymentDisputeResponse {
   }
 
 
+  public GetPaymentDisputeResponse suggestedEvidence(@javax.annotation.Nullable PaymentDisputeEvidence suggestedEvidence) {
+    this.suggestedEvidence = suggestedEvidence;
+    return this;
+  }
+
+  /**
+   * Get suggestedEvidence
+   * @return suggestedEvidence
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SUGGESTED_EVIDENCE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public PaymentDisputeEvidence getSuggestedEvidence() {
+    return suggestedEvidence;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SUGGESTED_EVIDENCE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSuggestedEvidence(@javax.annotation.Nullable PaymentDisputeEvidence suggestedEvidence) {
+    this.suggestedEvidence = suggestedEvidence;
+  }
+
+
   /**
    * Return true if this GetPaymentDisputeResponse object is equal to o.
    */
@@ -190,7 +220,8 @@ public class GetPaymentDisputeResponse {
     return Objects.equals(this.dispute, getPaymentDisputeResponse.dispute) &&
         Objects.equals(this.payment, getPaymentDisputeResponse.payment) &&
         equalsNullable(this.customerName, getPaymentDisputeResponse.customerName) &&
-        equalsNullable(this.customerEmail, getPaymentDisputeResponse.customerEmail);
+        equalsNullable(this.customerEmail, getPaymentDisputeResponse.customerEmail) &&
+        Objects.equals(this.suggestedEvidence, getPaymentDisputeResponse.suggestedEvidence);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -199,7 +230,7 @@ public class GetPaymentDisputeResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dispute, payment, hashCodeNullable(customerName), hashCodeNullable(customerEmail));
+    return Objects.hash(dispute, payment, hashCodeNullable(customerName), hashCodeNullable(customerEmail), suggestedEvidence);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -217,6 +248,7 @@ public class GetPaymentDisputeResponse {
     sb.append("    payment: ").append(toIndentedString(payment)).append("\n");
     sb.append("    customerName: ").append(toIndentedString(customerName)).append("\n");
     sb.append("    customerEmail: ").append(toIndentedString(customerEmail)).append("\n");
+    sb.append("    suggestedEvidence: ").append(toIndentedString(suggestedEvidence)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -279,6 +311,11 @@ public class GetPaymentDisputeResponse {
     // add `customerEmail` to the URL query string
     if (getCustomerEmail() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%scustomerEmail%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCustomerEmail()))));
+    }
+
+    // add `suggestedEvidence` to the URL query string
+    if (getSuggestedEvidence() != null) {
+      joiner.add(getSuggestedEvidence().toUrlQueryString(prefix + "suggestedEvidence" + suffix));
     }
 
     return joiner.toString();

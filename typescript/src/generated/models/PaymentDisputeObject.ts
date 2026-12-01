@@ -90,6 +90,12 @@ export interface PaymentDisputeObject {
     inquiry: boolean;
     /**
      * 
+     * @type {Date}
+     * @memberof PaymentDisputeObject
+     */
+    resolvedByRefundAt?: Date | null;
+    /**
+     * 
      * @type {string}
      * @memberof PaymentDisputeObject
      */
@@ -203,6 +209,7 @@ export function PaymentDisputeObjectFromJSONTyped(json: any, ignoreDiscriminator
         'status': json['status'],
         'statusGroup': json['statusGroup'],
         'inquiry': json['inquiry'],
+        'resolvedByRefundAt': json['resolvedByRefundAt'] == null ? undefined : (new Date(json['resolvedByRefundAt'])),
         'reason': json['reason'],
         'amountCents': json['amountCents'],
         'currency': json['currency'],
@@ -236,6 +243,7 @@ export function PaymentDisputeObjectToJSONTyped(value?: PaymentDisputeObject | n
         'status': value['status'],
         'statusGroup': value['statusGroup'],
         'inquiry': value['inquiry'],
+        'resolvedByRefundAt': value['resolvedByRefundAt'] == null ? value['resolvedByRefundAt'] : value['resolvedByRefundAt'].toISOString(),
         'reason': value['reason'],
         'amountCents': value['amountCents'],
         'currency': value['currency'],
