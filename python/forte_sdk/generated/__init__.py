@@ -14,10 +14,11 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.556"
+__version__ = "1.0.558"
 
 # Define package exports
 __all__ = [
+    "PaymentDisputesServerApi",
     "ProjectsServerApi",
     "UsersServerApi",
     "ApiResponse",
@@ -81,6 +82,8 @@ __all__ = [
     "CreateMfaMethodResponse",
     "CreateOtpLoginRequest",
     "CreateOtpLoginResponse",
+    "CreatePaymentDisputeEvidenceFileRequest",
+    "CreatePaymentDisputeEvidenceFileResponse",
     "CreatePaymentMethodResponse",
     "CreatePaymentPreviewRequest",
     "CreatePaymentPreviewResponse",
@@ -115,6 +118,7 @@ __all__ = [
     "CustomDomain",
     "CustomDomainResponse",
     "CustomEmailTemplateObject",
+    "DeletePaymentDisputeResponse",
     "DisputeTotals",
     "DnsRecordCheck",
     "DnsRecordRequirement",
@@ -128,6 +132,8 @@ __all__ = [
     "GetContentDownloadLinkResponse",
     "GetManagedDatabaseBackupResponse",
     "GetManagedDatabaseBackupSourceResponse",
+    "GetPaymentDisputeCountsResponse",
+    "GetPaymentDisputeResponse",
     "GetPaymentSalesTaxStatusResponse",
     "GetRequestBodyDownloadLinkResponse",
     "GetServiceBlockedRequestMetricsResponse",
@@ -187,6 +193,7 @@ __all__ = [
     "PaginatedResponseGetWebAppInvocationResponse",
     "PaginatedResponseLogLineObject",
     "PaginatedResponseLoginHistoryEntry",
+    "PaginatedResponsePaymentDisputeObject",
     "PaginatedResponsePaymentObject",
     "PaginatedResponsePaymentTriggerInvocation",
     "PaginatedResponseRequestLogSummary",
@@ -200,6 +207,9 @@ __all__ = [
     "PaymentAnalyticsResponse",
     "PaymentChargeMethod",
     "PaymentDispute",
+    "PaymentDisputeEvidence",
+    "PaymentDisputeEvidenceFile",
+    "PaymentDisputeObject",
     "PaymentFilter",
     "PaymentLineItem",
     "PaymentMethodObject",
@@ -275,6 +285,8 @@ __all__ = [
     "UpdateManagedDatabaseConnectionRequest",
     "UpdateManagedDatabaseRequest",
     "UpdateNotificationTemplatesRequest",
+    "UpdatePaymentDisputeRequest",
+    "UpdatePaymentDisputeResponse",
     "UpdatePaymentMethodRequest",
     "UpdatePaymentTriggerRequest",
     "UpdateProjectRequest",
@@ -305,6 +317,7 @@ __all__ = [
 ]
 
 # import apis into sdk package
+from forte_sdk.generated.api.payment_disputes_server_api import PaymentDisputesServerApi as PaymentDisputesServerApi
 from forte_sdk.generated.api.projects_server_api import ProjectsServerApi as ProjectsServerApi
 from forte_sdk.generated.api.users_server_api import UsersServerApi as UsersServerApi
 
@@ -372,6 +385,8 @@ from forte_sdk.generated.models.create_mfa_method_request import CreateMfaMethod
 from forte_sdk.generated.models.create_mfa_method_response import CreateMfaMethodResponse as CreateMfaMethodResponse
 from forte_sdk.generated.models.create_otp_login_request import CreateOtpLoginRequest as CreateOtpLoginRequest
 from forte_sdk.generated.models.create_otp_login_response import CreateOtpLoginResponse as CreateOtpLoginResponse
+from forte_sdk.generated.models.create_payment_dispute_evidence_file_request import CreatePaymentDisputeEvidenceFileRequest as CreatePaymentDisputeEvidenceFileRequest
+from forte_sdk.generated.models.create_payment_dispute_evidence_file_response import CreatePaymentDisputeEvidenceFileResponse as CreatePaymentDisputeEvidenceFileResponse
 from forte_sdk.generated.models.create_payment_method_response import CreatePaymentMethodResponse as CreatePaymentMethodResponse
 from forte_sdk.generated.models.create_payment_preview_request import CreatePaymentPreviewRequest as CreatePaymentPreviewRequest
 from forte_sdk.generated.models.create_payment_preview_response import CreatePaymentPreviewResponse as CreatePaymentPreviewResponse
@@ -406,6 +421,7 @@ from forte_sdk.generated.models.currency_volume_series import CurrencyVolumeSeri
 from forte_sdk.generated.models.custom_domain import CustomDomain as CustomDomain
 from forte_sdk.generated.models.custom_domain_response import CustomDomainResponse as CustomDomainResponse
 from forte_sdk.generated.models.custom_email_template_object import CustomEmailTemplateObject as CustomEmailTemplateObject
+from forte_sdk.generated.models.delete_payment_dispute_response import DeletePaymentDisputeResponse as DeletePaymentDisputeResponse
 from forte_sdk.generated.models.dispute_totals import DisputeTotals as DisputeTotals
 from forte_sdk.generated.models.dns_record_check import DnsRecordCheck as DnsRecordCheck
 from forte_sdk.generated.models.dns_record_requirement import DnsRecordRequirement as DnsRecordRequirement
@@ -419,6 +435,8 @@ from forte_sdk.generated.models.get_build_artifact_response import GetBuildArtif
 from forte_sdk.generated.models.get_content_download_link_response import GetContentDownloadLinkResponse as GetContentDownloadLinkResponse
 from forte_sdk.generated.models.get_managed_database_backup_response import GetManagedDatabaseBackupResponse as GetManagedDatabaseBackupResponse
 from forte_sdk.generated.models.get_managed_database_backup_source_response import GetManagedDatabaseBackupSourceResponse as GetManagedDatabaseBackupSourceResponse
+from forte_sdk.generated.models.get_payment_dispute_counts_response import GetPaymentDisputeCountsResponse as GetPaymentDisputeCountsResponse
+from forte_sdk.generated.models.get_payment_dispute_response import GetPaymentDisputeResponse as GetPaymentDisputeResponse
 from forte_sdk.generated.models.get_payment_sales_tax_status_response import GetPaymentSalesTaxStatusResponse as GetPaymentSalesTaxStatusResponse
 from forte_sdk.generated.models.get_request_body_download_link_response import GetRequestBodyDownloadLinkResponse as GetRequestBodyDownloadLinkResponse
 from forte_sdk.generated.models.get_service_blocked_request_metrics_response import GetServiceBlockedRequestMetricsResponse as GetServiceBlockedRequestMetricsResponse
@@ -478,6 +496,7 @@ from forte_sdk.generated.models.paginated_response_blocked_request_sample import
 from forte_sdk.generated.models.paginated_response_get_web_app_invocation_response import PaginatedResponseGetWebAppInvocationResponse as PaginatedResponseGetWebAppInvocationResponse
 from forte_sdk.generated.models.paginated_response_log_line_object import PaginatedResponseLogLineObject as PaginatedResponseLogLineObject
 from forte_sdk.generated.models.paginated_response_login_history_entry import PaginatedResponseLoginHistoryEntry as PaginatedResponseLoginHistoryEntry
+from forte_sdk.generated.models.paginated_response_payment_dispute_object import PaginatedResponsePaymentDisputeObject as PaginatedResponsePaymentDisputeObject
 from forte_sdk.generated.models.paginated_response_payment_object import PaginatedResponsePaymentObject as PaginatedResponsePaymentObject
 from forte_sdk.generated.models.paginated_response_payment_trigger_invocation import PaginatedResponsePaymentTriggerInvocation as PaginatedResponsePaymentTriggerInvocation
 from forte_sdk.generated.models.paginated_response_request_log_summary import PaginatedResponseRequestLogSummary as PaginatedResponseRequestLogSummary
@@ -491,6 +510,9 @@ from forte_sdk.generated.models.payment_address import PaymentAddress as Payment
 from forte_sdk.generated.models.payment_analytics_response import PaymentAnalyticsResponse as PaymentAnalyticsResponse
 from forte_sdk.generated.models.payment_charge_method import PaymentChargeMethod as PaymentChargeMethod
 from forte_sdk.generated.models.payment_dispute import PaymentDispute as PaymentDispute
+from forte_sdk.generated.models.payment_dispute_evidence import PaymentDisputeEvidence as PaymentDisputeEvidence
+from forte_sdk.generated.models.payment_dispute_evidence_file import PaymentDisputeEvidenceFile as PaymentDisputeEvidenceFile
+from forte_sdk.generated.models.payment_dispute_object import PaymentDisputeObject as PaymentDisputeObject
 from forte_sdk.generated.models.payment_filter import PaymentFilter as PaymentFilter
 from forte_sdk.generated.models.payment_line_item import PaymentLineItem as PaymentLineItem
 from forte_sdk.generated.models.payment_method_object import PaymentMethodObject as PaymentMethodObject
@@ -566,6 +588,8 @@ from forte_sdk.generated.models.update_forte_service_response import UpdateForte
 from forte_sdk.generated.models.update_managed_database_connection_request import UpdateManagedDatabaseConnectionRequest as UpdateManagedDatabaseConnectionRequest
 from forte_sdk.generated.models.update_managed_database_request import UpdateManagedDatabaseRequest as UpdateManagedDatabaseRequest
 from forte_sdk.generated.models.update_notification_templates_request import UpdateNotificationTemplatesRequest as UpdateNotificationTemplatesRequest
+from forte_sdk.generated.models.update_payment_dispute_request import UpdatePaymentDisputeRequest as UpdatePaymentDisputeRequest
+from forte_sdk.generated.models.update_payment_dispute_response import UpdatePaymentDisputeResponse as UpdatePaymentDisputeResponse
 from forte_sdk.generated.models.update_payment_method_request import UpdatePaymentMethodRequest as UpdatePaymentMethodRequest
 from forte_sdk.generated.models.update_payment_trigger_request import UpdatePaymentTriggerRequest as UpdatePaymentTriggerRequest
 from forte_sdk.generated.models.update_project_request import UpdateProjectRequest as UpdateProjectRequest

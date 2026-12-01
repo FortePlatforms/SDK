@@ -38,8 +38,8 @@ import com.forteplatforms.sdk.generated.invoker.ApiClient;
  */
 @JsonPropertyOrder({
   ForteApiException.JSON_PROPERTY_ERROR_CODE,
-  ForteApiException.JSON_PROPERTY_FORTE_EXCEPTION_TYPE,
-  ForteApiException.JSON_PROPERTY_MESSAGE
+  ForteApiException.JSON_PROPERTY_MESSAGE,
+  ForteApiException.JSON_PROPERTY_FORTE_EXCEPTION_TYPE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class ForteApiException {
@@ -372,6 +372,20 @@ public class ForteApiException {
     SUPPORT_ATTACHMENT_INVALID_TYPE(String.valueOf("SUPPORT_ATTACHMENT_INVALID_TYPE")),
     
     SUPPORT_ATTACHMENT_LIMIT_EXCEEDED(String.valueOf("SUPPORT_ATTACHMENT_LIMIT_EXCEEDED")),
+    
+    PAYMENT_DISPUTE_NOT_EDITABLE(String.valueOf("PAYMENT_DISPUTE_NOT_EDITABLE")),
+    
+    PAYMENT_DISPUTE_EVIDENCE_TOO_LONG(String.valueOf("PAYMENT_DISPUTE_EVIDENCE_TOO_LONG")),
+    
+    PAYMENT_DISPUTE_EVIDENCE_FILE_NOT_FOUND(String.valueOf("PAYMENT_DISPUTE_EVIDENCE_FILE_NOT_FOUND")),
+    
+    PAYMENT_DISPUTE_EVIDENCE_FILE_INVALID_TYPE(String.valueOf("PAYMENT_DISPUTE_EVIDENCE_FILE_INVALID_TYPE")),
+    
+    PAYMENT_DISPUTE_EVIDENCE_FILE_TOO_LARGE(String.valueOf("PAYMENT_DISPUTE_EVIDENCE_FILE_TOO_LARGE")),
+    
+    PAYMENT_DISPUTE_EVIDENCE_FILE_LIMIT_EXCEEDED(String.valueOf("PAYMENT_DISPUTE_EVIDENCE_FILE_LIMIT_EXCEEDED")),
+    
+    PAYMENT_DISPUTE_INQUIRY_CANNOT_BE_ACCEPTED(String.valueOf("PAYMENT_DISPUTE_INQUIRY_CANNOT_BE_ACCEPTED")),
     
     ACCOUNT_NOT_FOUND(String.valueOf("ACCOUNT_NOT_FOUND")),
     
@@ -893,13 +907,13 @@ public class ForteApiException {
   public static final String JSON_PROPERTY_ERROR_CODE = "errorCode";
   private JsonNullable<ErrorCodeEnum> errorCode = JsonNullable.<ErrorCodeEnum>undefined();
 
-  public static final String JSON_PROPERTY_FORTE_EXCEPTION_TYPE = "forteExceptionType";
-  @javax.annotation.Nullable
-  private String forteExceptionType;
-
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable
   private String message;
+
+  public static final String JSON_PROPERTY_FORTE_EXCEPTION_TYPE = "forteExceptionType";
+  @javax.annotation.Nullable
+  private String forteExceptionType;
 
   public ForteApiException() { 
   }
@@ -936,30 +950,6 @@ public class ForteApiException {
   }
 
 
-  public ForteApiException forteExceptionType(@javax.annotation.Nullable String forteExceptionType) {
-    this.forteExceptionType = forteExceptionType;
-    return this;
-  }
-
-  /**
-   * Get forteExceptionType
-   * @return forteExceptionType
-   */
-  @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_FORTE_EXCEPTION_TYPE, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getForteExceptionType() {
-    return forteExceptionType;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_FORTE_EXCEPTION_TYPE, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setForteExceptionType(@javax.annotation.Nullable String forteExceptionType) {
-    this.forteExceptionType = forteExceptionType;
-  }
-
-
   public ForteApiException message(@javax.annotation.Nullable String message) {
     this.message = message;
     return this;
@@ -984,6 +974,30 @@ public class ForteApiException {
   }
 
 
+  public ForteApiException forteExceptionType(@javax.annotation.Nullable String forteExceptionType) {
+    this.forteExceptionType = forteExceptionType;
+    return this;
+  }
+
+  /**
+   * Get forteExceptionType
+   * @return forteExceptionType
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_FORTE_EXCEPTION_TYPE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getForteExceptionType() {
+    return forteExceptionType;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FORTE_EXCEPTION_TYPE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setForteExceptionType(@javax.annotation.Nullable String forteExceptionType) {
+    this.forteExceptionType = forteExceptionType;
+  }
+
+
   /**
    * Return true if this ForteApiException object is equal to o.
    */
@@ -997,8 +1011,8 @@ public class ForteApiException {
     }
     ForteApiException forteApiException = (ForteApiException) o;
     return equalsNullable(this.errorCode, forteApiException.errorCode) &&
-        Objects.equals(this.forteExceptionType, forteApiException.forteExceptionType) &&
-        Objects.equals(this.message, forteApiException.message);
+        Objects.equals(this.message, forteApiException.message) &&
+        Objects.equals(this.forteExceptionType, forteApiException.forteExceptionType);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -1007,7 +1021,7 @@ public class ForteApiException {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(errorCode), forteExceptionType, message);
+    return Objects.hash(hashCodeNullable(errorCode), message, forteExceptionType);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1022,8 +1036,8 @@ public class ForteApiException {
     StringBuilder sb = new StringBuilder();
     sb.append("class ForteApiException {\n");
     sb.append("    errorCode: ").append(toIndentedString(errorCode)).append("\n");
-    sb.append("    forteExceptionType: ").append(toIndentedString(forteExceptionType)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append("    forteExceptionType: ").append(toIndentedString(forteExceptionType)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1073,14 +1087,14 @@ public class ForteApiException {
       joiner.add(String.format(java.util.Locale.ROOT, "%serrorCode%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getErrorCode()))));
     }
 
-    // add `forteExceptionType` to the URL query string
-    if (getForteExceptionType() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%sforteExceptionType%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getForteExceptionType()))));
-    }
-
     // add `message` to the URL query string
     if (getMessage() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%smessage%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMessage()))));
+    }
+
+    // add `forteExceptionType` to the URL query string
+    if (getForteExceptionType() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sforteExceptionType%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getForteExceptionType()))));
     }
 
     return joiner.toString();

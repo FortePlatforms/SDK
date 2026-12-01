@@ -30,13 +30,13 @@ export interface ForteApiException {
      * @type {string}
      * @memberof ForteApiException
      */
-    forteExceptionType?: string;
+    message?: string;
     /**
      * 
      * @type {string}
      * @memberof ForteApiException
      */
-    message?: string;
+    forteExceptionType?: string;
 }
 
 
@@ -207,6 +207,13 @@ export const ForteApiExceptionErrorCodeType = {
     SUPPORT_ATTACHMENT_TOO_LARGE: 'SUPPORT_ATTACHMENT_TOO_LARGE',
     SUPPORT_ATTACHMENT_INVALID_TYPE: 'SUPPORT_ATTACHMENT_INVALID_TYPE',
     SUPPORT_ATTACHMENT_LIMIT_EXCEEDED: 'SUPPORT_ATTACHMENT_LIMIT_EXCEEDED',
+    PAYMENT_DISPUTE_NOT_EDITABLE: 'PAYMENT_DISPUTE_NOT_EDITABLE',
+    PAYMENT_DISPUTE_EVIDENCE_TOO_LONG: 'PAYMENT_DISPUTE_EVIDENCE_TOO_LONG',
+    PAYMENT_DISPUTE_EVIDENCE_FILE_NOT_FOUND: 'PAYMENT_DISPUTE_EVIDENCE_FILE_NOT_FOUND',
+    PAYMENT_DISPUTE_EVIDENCE_FILE_INVALID_TYPE: 'PAYMENT_DISPUTE_EVIDENCE_FILE_INVALID_TYPE',
+    PAYMENT_DISPUTE_EVIDENCE_FILE_TOO_LARGE: 'PAYMENT_DISPUTE_EVIDENCE_FILE_TOO_LARGE',
+    PAYMENT_DISPUTE_EVIDENCE_FILE_LIMIT_EXCEEDED: 'PAYMENT_DISPUTE_EVIDENCE_FILE_LIMIT_EXCEEDED',
+    PAYMENT_DISPUTE_INQUIRY_CANNOT_BE_ACCEPTED: 'PAYMENT_DISPUTE_INQUIRY_CANNOT_BE_ACCEPTED',
     ACCOUNT_NOT_FOUND: 'ACCOUNT_NOT_FOUND',
     ACCOUNT_ALREADY_EXISTS: 'ACCOUNT_ALREADY_EXISTS',
     ACCOUNT_NOT_VERIFIED: 'ACCOUNT_NOT_VERIFIED',
@@ -474,8 +481,8 @@ export function ForteApiExceptionFromJSONTyped(json: any, ignoreDiscriminator: b
     return {
         
         'errorCode': json['errorCode'] == null ? undefined : json['errorCode'],
-        'forteExceptionType': json['forteExceptionType'] == null ? undefined : json['forteExceptionType'],
         'message': json['message'] == null ? undefined : json['message'],
+        'forteExceptionType': json['forteExceptionType'] == null ? undefined : json['forteExceptionType'],
     };
 }
 
@@ -491,8 +498,8 @@ export function ForteApiExceptionToJSONTyped(value?: ForteApiException | null, i
     return {
         
         'errorCode': value['errorCode'],
-        'forteExceptionType': value['forteExceptionType'],
         'message': value['message'],
+        'forteExceptionType': value['forteExceptionType'],
     };
 }
 
