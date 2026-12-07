@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +29,7 @@ class MfaVerifyRequest(BaseModel):
     MfaVerifyRequest
     """ # noqa: E501
     type: StrictStr
-    code: Optional[StrictStr] = None
+    code: Optional[Annotated[str, Field(min_length=0, strict=True, max_length=64)]] = None
     web_authn_assertion: Optional[StrictStr] = Field(default=None, alias="webAuthnAssertion")
     __properties: ClassVar[List[str]] = ["type", "code", "webAuthnAssertion"]
 

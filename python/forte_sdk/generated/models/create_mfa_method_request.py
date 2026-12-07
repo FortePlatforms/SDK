@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +29,7 @@ class CreateMfaMethodRequest(BaseModel):
     CreateMfaMethodRequest
     """ # noqa: E501
     type: StrictStr
-    display_name: Optional[StrictStr] = Field(default=None, alias="displayName")
+    display_name: Optional[Annotated[str, Field(min_length=0, strict=True, max_length=100)]] = Field(default=None, alias="displayName")
     __properties: ClassVar[List[str]] = ["type", "displayName"]
 
     @field_validator('type')
