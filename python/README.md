@@ -98,7 +98,7 @@ print(user.custom_metadata_attributes)
 
 ```python
 # Read current attributes, then merge
-user = client.projects.get_project_user(
+user = client.projects.get_user(
     project_id="your-project-id",
     user_id="user-id",
 )

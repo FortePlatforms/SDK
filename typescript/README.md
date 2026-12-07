@@ -108,7 +108,7 @@ console.log(user.customMetadataAttributes);
 
 ```typescript
 // Read current attributes, then merge
-const user = await client.projects.getProjectUser({
+const user = await client.projects.getUser({
   projectId: 'your-project-id',
   userId: 'user-id',
 });

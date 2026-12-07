@@ -10,14 +10,14 @@ Official Java SDK for interacting with the Forte Platforms API.
 <dependency>
     <groupId>com.forteplatforms</groupId>
     <artifactId>sdk</artifactId>
-    <version>1.0.561</version>
+    <version>1.0.564</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'com.forteplatforms:sdk:1.0.561'
+implementation 'com.forteplatforms:sdk:1.0.564'
 ```
 
 ## Authentication
@@ -94,8 +94,8 @@ Store arbitrary key-value metadata on your users. Useful for tracking subscripti
 ```java
 // Set custom attributes on a user
 var user = client.projects().putUserCustomAttributes(
-    "your-project-id",
     "user-id",
+    "your-project-id",
     Map.of(
         "plan", "pro",
         "referral_source", "google",
@@ -116,12 +116,12 @@ System.out.println(user.getCustomMetadataAttributes());
 
 ```java
 // Read current attributes, then merge
-var user = client.projects().getProjectUser("your-project-id", "user-id");
+var user = client.projects().getUser("user-id", "your-project-id");
 
 var merged = new HashMap<>(user.getCustomMetadataAttributes());
 merged.put("plan", "enterprise"); // update one field
 
-client.projects().putUserCustomAttributes("your-project-id", "user-id", merged);
+client.projects().putUserCustomAttributes("user-id", "your-project-id", merged);
 ```
 
 ## API Reference

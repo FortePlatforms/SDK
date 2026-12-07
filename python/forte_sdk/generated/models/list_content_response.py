@@ -30,7 +30,8 @@ class ListContentResponse(BaseModel):
     """ # noqa: E501
     items: List[ContentObject]
     next_page_token: Optional[StrictStr] = Field(default=None, alias="nextPageToken")
-    __properties: ClassVar[List[str]] = ["items", "nextPageToken"]
+    owner_names: Optional[Dict[str, StrictStr]] = Field(default=None, alias="ownerNames")
+    __properties: ClassVar[List[str]] = ["items", "nextPageToken", "ownerNames"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -96,7 +97,8 @@ class ListContentResponse(BaseModel):
 
         _obj = cls.model_validate({
             "items": [ContentObject.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
-            "nextPageToken": obj.get("nextPageToken")
+            "nextPageToken": obj.get("nextPageToken"),
+            "ownerNames": obj.get("ownerNames")
         })
         return _obj
 

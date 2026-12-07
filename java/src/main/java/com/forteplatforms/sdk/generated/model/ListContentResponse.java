@@ -27,7 +27,9 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.forteplatforms.sdk.generated.model.ContentObject;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -41,7 +43,8 @@ import com.forteplatforms.sdk.generated.invoker.ApiClient;
  */
 @JsonPropertyOrder({
   ListContentResponse.JSON_PROPERTY_ITEMS,
-  ListContentResponse.JSON_PROPERTY_NEXT_PAGE_TOKEN
+  ListContentResponse.JSON_PROPERTY_NEXT_PAGE_TOKEN,
+  ListContentResponse.JSON_PROPERTY_OWNER_NAMES
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class ListContentResponse {
@@ -51,6 +54,10 @@ public class ListContentResponse {
 
   public static final String JSON_PROPERTY_NEXT_PAGE_TOKEN = "nextPageToken";
   private JsonNullable<String> nextPageToken = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_OWNER_NAMES = "ownerNames";
+  @javax.annotation.Nullable
+  private Map<String, String> ownerNames = new HashMap<>();
 
   public ListContentResponse() { 
   }
@@ -119,6 +126,38 @@ public class ListContentResponse {
   }
 
 
+  public ListContentResponse ownerNames(@javax.annotation.Nullable Map<String, String> ownerNames) {
+    this.ownerNames = ownerNames;
+    return this;
+  }
+
+  public ListContentResponse putOwnerNamesItem(String key, String ownerNamesItem) {
+    if (this.ownerNames == null) {
+      this.ownerNames = new HashMap<>();
+    }
+    this.ownerNames.put(key, ownerNamesItem);
+    return this;
+  }
+
+  /**
+   * Get ownerNames
+   * @return ownerNames
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_OWNER_NAMES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Map<String, String> getOwnerNames() {
+    return ownerNames;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_OWNER_NAMES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setOwnerNames(@javax.annotation.Nullable Map<String, String> ownerNames) {
+    this.ownerNames = ownerNames;
+  }
+
+
   /**
    * Return true if this ListContentResponse object is equal to o.
    */
@@ -132,7 +171,8 @@ public class ListContentResponse {
     }
     ListContentResponse listContentResponse = (ListContentResponse) o;
     return Objects.equals(this.items, listContentResponse.items) &&
-        equalsNullable(this.nextPageToken, listContentResponse.nextPageToken);
+        equalsNullable(this.nextPageToken, listContentResponse.nextPageToken) &&
+        Objects.equals(this.ownerNames, listContentResponse.ownerNames);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -141,7 +181,7 @@ public class ListContentResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(items, hashCodeNullable(nextPageToken));
+    return Objects.hash(items, hashCodeNullable(nextPageToken), ownerNames);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -157,6 +197,7 @@ public class ListContentResponse {
     sb.append("class ListContentResponse {\n");
     sb.append("    items: ").append(toIndentedString(items)).append("\n");
     sb.append("    nextPageToken: ").append(toIndentedString(nextPageToken)).append("\n");
+    sb.append("    ownerNames: ").append(toIndentedString(ownerNames)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -214,6 +255,15 @@ public class ListContentResponse {
     // add `nextPageToken` to the URL query string
     if (getNextPageToken() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%snextPageToken%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNextPageToken()))));
+    }
+
+    // add `ownerNames` to the URL query string
+    if (getOwnerNames() != null) {
+      for (String _key : getOwnerNames().keySet()) {
+        joiner.add(String.format(java.util.Locale.ROOT, "%sownerNames%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
+            getOwnerNames().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getOwnerNames().get(_key)))));
+      }
     }
 
     return joiner.toString();

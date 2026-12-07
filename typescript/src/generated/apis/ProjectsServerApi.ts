@@ -319,6 +319,21 @@ import {
     GetPaymentSalesTaxStatusResponseToJSON,
 } from '../models/GetPaymentSalesTaxStatusResponse';
 import {
+    type GetProjectContentPreviewLinkResponse,
+    GetProjectContentPreviewLinkResponseFromJSON,
+    GetProjectContentPreviewLinkResponseToJSON,
+} from '../models/GetProjectContentPreviewLinkResponse';
+import {
+    type GetProjectContentResponse,
+    GetProjectContentResponseFromJSON,
+    GetProjectContentResponseToJSON,
+} from '../models/GetProjectContentResponse';
+import {
+    type GetProjectContentSummaryResponse,
+    GetProjectContentSummaryResponseFromJSON,
+    GetProjectContentSummaryResponseToJSON,
+} from '../models/GetProjectContentSummaryResponse';
+import {
     type GetRequestBodyDownloadLinkResponse,
     GetRequestBodyDownloadLinkResponseFromJSON,
     GetRequestBodyDownloadLinkResponseToJSON,
@@ -1176,6 +1191,20 @@ export interface GetProjectRequest {
     projectId: string;
 }
 
+export interface GetProjectContentRequest {
+    projectId: string;
+    contentId: string;
+}
+
+export interface GetProjectContentPreviewLinkRequest {
+    projectId: string;
+    contentId: string;
+}
+
+export interface GetProjectContentSummaryRequest {
+    projectId: string;
+}
+
 export interface GetRequestBodyDownloadLinkRequest {
     projectId: string;
     serviceId: string;
@@ -1675,6 +1704,7 @@ export interface ProjectsListContentRequest {
     userId: string;
     page?: number;
     pageSize?: number;
+    owned?: boolean;
 }
 
 export interface ProjectsListPaymentMethodsRequest {
@@ -5985,6 +6015,151 @@ export class ProjectsServerApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getProjectContent without sending the request
+     */
+    async getProjectContentRequestOpts(requestParameters: GetProjectContentRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getProjectContent().'
+            );
+        }
+
+        if (requestParameters['contentId'] == null) {
+            throw new runtime.RequiredError(
+                'contentId',
+                'Required parameter "contentId" was null or undefined when calling getProjectContent().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/v1/projects/{projectId}/content/{contentId}`;
+        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
+        urlPath = urlPath.replace('{contentId}', encodeURIComponent(String(requestParameters['contentId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     */
+    async getProjectContentRaw(requestParameters: GetProjectContentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetProjectContentResponse>> {
+        const requestOptions = await this.getProjectContentRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetProjectContentResponseFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getProjectContent(requestParameters: GetProjectContentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetProjectContentResponse> {
+        const response = await this.getProjectContentRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getProjectContentPreviewLink without sending the request
+     */
+    async getProjectContentPreviewLinkRequestOpts(requestParameters: GetProjectContentPreviewLinkRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getProjectContentPreviewLink().'
+            );
+        }
+
+        if (requestParameters['contentId'] == null) {
+            throw new runtime.RequiredError(
+                'contentId',
+                'Required parameter "contentId" was null or undefined when calling getProjectContentPreviewLink().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/v1/projects/{projectId}/content/{contentId}/preview-link`;
+        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
+        urlPath = urlPath.replace('{contentId}', encodeURIComponent(String(requestParameters['contentId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     */
+    async getProjectContentPreviewLinkRaw(requestParameters: GetProjectContentPreviewLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetProjectContentPreviewLinkResponse>> {
+        const requestOptions = await this.getProjectContentPreviewLinkRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetProjectContentPreviewLinkResponseFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getProjectContentPreviewLink(requestParameters: GetProjectContentPreviewLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetProjectContentPreviewLinkResponse> {
+        const response = await this.getProjectContentPreviewLinkRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getProjectContentSummary without sending the request
+     */
+    async getProjectContentSummaryRequestOpts(requestParameters: GetProjectContentSummaryRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getProjectContentSummary().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/v1/projects/{projectId}/content-summary`;
+        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     */
+    async getProjectContentSummaryRaw(requestParameters: GetProjectContentSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetProjectContentSummaryResponse>> {
+        const requestOptions = await this.getProjectContentSummaryRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetProjectContentSummaryResponseFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getProjectContentSummary(requestParameters: GetProjectContentSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetProjectContentSummaryResponse> {
+        const response = await this.getProjectContentSummaryRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getRequestBodyDownloadLink without sending the request
      */
     async getRequestBodyDownloadLinkRequestOpts(requestParameters: GetRequestBodyDownloadLinkRequest): Promise<runtime.RequestOpts> {
@@ -10281,6 +10456,10 @@ export class ProjectsServerApi extends runtime.BaseAPI {
 
         if (requestParameters['pageSize'] != null) {
             queryParameters['pageSize'] = requestParameters['pageSize'];
+        }
+
+        if (requestParameters['owned'] != null) {
+            queryParameters['owned'] = requestParameters['owned'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};

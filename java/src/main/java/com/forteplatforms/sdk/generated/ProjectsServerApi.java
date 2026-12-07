@@ -79,6 +79,9 @@ import com.forteplatforms.sdk.generated.model.GetContentDownloadLinkResponse;
 import com.forteplatforms.sdk.generated.model.GetManagedDatabaseBackupResponse;
 import com.forteplatforms.sdk.generated.model.GetManagedDatabaseBackupSourceResponse;
 import com.forteplatforms.sdk.generated.model.GetPaymentSalesTaxStatusResponse;
+import com.forteplatforms.sdk.generated.model.GetProjectContentPreviewLinkResponse;
+import com.forteplatforms.sdk.generated.model.GetProjectContentResponse;
+import com.forteplatforms.sdk.generated.model.GetProjectContentSummaryResponse;
 import com.forteplatforms.sdk.generated.model.GetRequestBodyDownloadLinkResponse;
 import com.forteplatforms.sdk.generated.model.GetServiceBlockedRequestMetricsResponse;
 import com.forteplatforms.sdk.generated.model.GetServiceCodeSourceStatusResponse;
@@ -9734,6 +9737,378 @@ public class ProjectsServerApi {
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
     String localVarPath = "/api/v1/projects/{projectId}"
+        .replace("{projectId}", ApiClient.urlEncode(projectId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "*/*");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param contentId  (required)
+   * @return GetProjectContentResponse
+   * @throws ApiException if fails to make API call
+   */
+  public GetProjectContentResponse getProjectContent(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String contentId) throws ApiException {
+    return getProjectContent(projectId, contentId, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param contentId  (required)
+   * @param headers Optional headers to include in the request
+   * @return GetProjectContentResponse
+   * @throws ApiException if fails to make API call
+   */
+  public GetProjectContentResponse getProjectContent(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String contentId, Map<String, String> headers) throws ApiException {
+    ApiResponse<GetProjectContentResponse> localVarResponse = getProjectContentWithHttpInfo(projectId, contentId, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param contentId  (required)
+   * @return ApiResponse&lt;GetProjectContentResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<GetProjectContentResponse> getProjectContentWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String contentId) throws ApiException {
+    return getProjectContentWithHttpInfo(projectId, contentId, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param contentId  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;GetProjectContentResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<GetProjectContentResponse> getProjectContentWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String contentId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getProjectContentRequestBuilder(projectId, contentId, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getProjectContent", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<GetProjectContentResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        GetProjectContentResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<GetProjectContentResponse>() {});
+        
+
+        return new ApiResponse<GetProjectContentResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getProjectContentRequestBuilder(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String contentId, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'projectId' is set
+    if (projectId == null) {
+      throw new ApiException(400, "Missing the required parameter 'projectId' when calling getProjectContent");
+    }
+    // verify the required parameter 'contentId' is set
+    if (contentId == null) {
+      throw new ApiException(400, "Missing the required parameter 'contentId' when calling getProjectContent");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/projects/{projectId}/content/{contentId}"
+        .replace("{projectId}", ApiClient.urlEncode(projectId.toString()))
+        .replace("{contentId}", ApiClient.urlEncode(contentId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "*/*");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param contentId  (required)
+   * @return GetProjectContentPreviewLinkResponse
+   * @throws ApiException if fails to make API call
+   */
+  public GetProjectContentPreviewLinkResponse getProjectContentPreviewLink(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String contentId) throws ApiException {
+    return getProjectContentPreviewLink(projectId, contentId, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param contentId  (required)
+   * @param headers Optional headers to include in the request
+   * @return GetProjectContentPreviewLinkResponse
+   * @throws ApiException if fails to make API call
+   */
+  public GetProjectContentPreviewLinkResponse getProjectContentPreviewLink(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String contentId, Map<String, String> headers) throws ApiException {
+    ApiResponse<GetProjectContentPreviewLinkResponse> localVarResponse = getProjectContentPreviewLinkWithHttpInfo(projectId, contentId, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param contentId  (required)
+   * @return ApiResponse&lt;GetProjectContentPreviewLinkResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<GetProjectContentPreviewLinkResponse> getProjectContentPreviewLinkWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String contentId) throws ApiException {
+    return getProjectContentPreviewLinkWithHttpInfo(projectId, contentId, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param contentId  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;GetProjectContentPreviewLinkResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<GetProjectContentPreviewLinkResponse> getProjectContentPreviewLinkWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String contentId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getProjectContentPreviewLinkRequestBuilder(projectId, contentId, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getProjectContentPreviewLink", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<GetProjectContentPreviewLinkResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        GetProjectContentPreviewLinkResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<GetProjectContentPreviewLinkResponse>() {});
+        
+
+        return new ApiResponse<GetProjectContentPreviewLinkResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getProjectContentPreviewLinkRequestBuilder(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String contentId, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'projectId' is set
+    if (projectId == null) {
+      throw new ApiException(400, "Missing the required parameter 'projectId' when calling getProjectContentPreviewLink");
+    }
+    // verify the required parameter 'contentId' is set
+    if (contentId == null) {
+      throw new ApiException(400, "Missing the required parameter 'contentId' when calling getProjectContentPreviewLink");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/projects/{projectId}/content/{contentId}/preview-link"
+        .replace("{projectId}", ApiClient.urlEncode(projectId.toString()))
+        .replace("{contentId}", ApiClient.urlEncode(contentId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "*/*");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @return GetProjectContentSummaryResponse
+   * @throws ApiException if fails to make API call
+   */
+  public GetProjectContentSummaryResponse getProjectContentSummary(@javax.annotation.Nonnull String projectId) throws ApiException {
+    return getProjectContentSummary(projectId, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param headers Optional headers to include in the request
+   * @return GetProjectContentSummaryResponse
+   * @throws ApiException if fails to make API call
+   */
+  public GetProjectContentSummaryResponse getProjectContentSummary(@javax.annotation.Nonnull String projectId, Map<String, String> headers) throws ApiException {
+    ApiResponse<GetProjectContentSummaryResponse> localVarResponse = getProjectContentSummaryWithHttpInfo(projectId, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @return ApiResponse&lt;GetProjectContentSummaryResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<GetProjectContentSummaryResponse> getProjectContentSummaryWithHttpInfo(@javax.annotation.Nonnull String projectId) throws ApiException {
+    return getProjectContentSummaryWithHttpInfo(projectId, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;GetProjectContentSummaryResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<GetProjectContentSummaryResponse> getProjectContentSummaryWithHttpInfo(@javax.annotation.Nonnull String projectId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getProjectContentSummaryRequestBuilder(projectId, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getProjectContentSummary", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<GetProjectContentSummaryResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        GetProjectContentSummaryResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<GetProjectContentSummaryResponse>() {});
+        
+
+        return new ApiResponse<GetProjectContentSummaryResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getProjectContentSummaryRequestBuilder(@javax.annotation.Nonnull String projectId, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'projectId' is set
+    if (projectId == null) {
+      throw new ApiException(400, "Missing the required parameter 'projectId' when calling getProjectContentSummary");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/projects/{projectId}/content-summary"
         .replace("{projectId}", ApiClient.urlEncode(projectId.toString()));
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
@@ -20112,11 +20487,12 @@ public class ProjectsServerApi {
    * @param userId  (required)
    * @param page  (optional, default to 0)
    * @param pageSize  (optional, default to 50)
+   * @param owned  (optional)
    * @return ListContentResponse
    * @throws ApiException if fails to make API call
    */
-  public ListContentResponse projectsListContent(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String userId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer pageSize) throws ApiException {
-    return projectsListContent(projectId, userId, page, pageSize, null);
+  public ListContentResponse projectsListContent(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String userId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer pageSize, @javax.annotation.Nullable Boolean owned) throws ApiException {
+    return projectsListContent(projectId, userId, page, pageSize, owned, null);
   }
 
   /**
@@ -20126,12 +20502,13 @@ public class ProjectsServerApi {
    * @param userId  (required)
    * @param page  (optional, default to 0)
    * @param pageSize  (optional, default to 50)
+   * @param owned  (optional)
    * @param headers Optional headers to include in the request
    * @return ListContentResponse
    * @throws ApiException if fails to make API call
    */
-  public ListContentResponse projectsListContent(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String userId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer pageSize, Map<String, String> headers) throws ApiException {
-    ApiResponse<ListContentResponse> localVarResponse = projectsListContentWithHttpInfo(projectId, userId, page, pageSize, headers);
+  public ListContentResponse projectsListContent(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String userId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer pageSize, @javax.annotation.Nullable Boolean owned, Map<String, String> headers) throws ApiException {
+    ApiResponse<ListContentResponse> localVarResponse = projectsListContentWithHttpInfo(projectId, userId, page, pageSize, owned, headers);
     return localVarResponse.getData();
   }
 
@@ -20142,11 +20519,12 @@ public class ProjectsServerApi {
    * @param userId  (required)
    * @param page  (optional, default to 0)
    * @param pageSize  (optional, default to 50)
+   * @param owned  (optional)
    * @return ApiResponse&lt;ListContentResponse&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<ListContentResponse> projectsListContentWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String userId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer pageSize) throws ApiException {
-    return projectsListContentWithHttpInfo(projectId, userId, page, pageSize, null);
+  public ApiResponse<ListContentResponse> projectsListContentWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String userId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer pageSize, @javax.annotation.Nullable Boolean owned) throws ApiException {
+    return projectsListContentWithHttpInfo(projectId, userId, page, pageSize, owned, null);
   }
 
   /**
@@ -20156,12 +20534,13 @@ public class ProjectsServerApi {
    * @param userId  (required)
    * @param page  (optional, default to 0)
    * @param pageSize  (optional, default to 50)
+   * @param owned  (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;ListContentResponse&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<ListContentResponse> projectsListContentWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String userId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer pageSize, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = projectsListContentRequestBuilder(projectId, userId, page, pageSize, headers);
+  public ApiResponse<ListContentResponse> projectsListContentWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String userId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer pageSize, @javax.annotation.Nullable Boolean owned, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = projectsListContentRequestBuilder(projectId, userId, page, pageSize, owned, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -20208,7 +20587,7 @@ public class ProjectsServerApi {
     }
   }
 
-  private HttpRequest.Builder projectsListContentRequestBuilder(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String userId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer pageSize, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder projectsListContentRequestBuilder(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull String userId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer pageSize, @javax.annotation.Nullable Boolean owned, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'projectId' is set
     if (projectId == null) {
       throw new ApiException(400, "Missing the required parameter 'projectId' when calling projectsListContent");
@@ -20231,6 +20610,8 @@ public class ProjectsServerApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("page", page));
     localVarQueryParameterBaseName = "pageSize";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("pageSize", pageSize));
+    localVarQueryParameterBaseName = "owned";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("owned", owned));
 
     if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
       StringJoiner queryJoiner = new StringJoiner("&");

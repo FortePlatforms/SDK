@@ -39,6 +39,12 @@ export interface ListContentResponse {
      * @memberof ListContentResponse
      */
     nextPageToken?: string | null;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof ListContentResponse
+     */
+    ownerNames?: { [key: string]: string; };
 }
 
 /**
@@ -61,6 +67,7 @@ export function ListContentResponseFromJSONTyped(json: any, ignoreDiscriminator:
         
         'items': ((json['items'] as Array<any>).map(ContentObjectFromJSON)),
         'nextPageToken': json['nextPageToken'] == null ? undefined : json['nextPageToken'],
+        'ownerNames': json['ownerNames'] == null ? undefined : json['ownerNames'],
     };
 }
 
@@ -77,6 +84,7 @@ export function ListContentResponseToJSONTyped(value?: ListContentResponse | nul
         
         'items': ((value['items'] as Array<any>).map(ContentObjectToJSON)),
         'nextPageToken': value['nextPageToken'],
+        'ownerNames': value['ownerNames'],
     };
 }
 
