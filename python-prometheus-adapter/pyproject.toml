@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "forte-sdk-prometheus-adapter"
+version = "0.1.0"
+description = "Push prometheus_client metrics from Python apps to Forte Metrics"
+license = "MIT"
+authors = [
+  {name = "Forte Platforms", email = "support@forteplatforms.com"},
+]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["forte", "prometheus", "metrics"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Monitoring",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+prometheus = ["prometheus_client>=0.17"]
+
+[project.urls]
+Repository = "https://github.com/FortePlatforms/SDK"
+
+[tool.hatch.build.targets.wheel]
+packages = ["forte_prometheus_adapter"]

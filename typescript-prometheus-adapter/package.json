@@ -1,0 +1,42 @@
+{
+  "name": "@forteplatforms/sdk-prometheus-adapter",
+  "version": "0.1.0",
+  "description": "Push Prometheus metrics from a Node.js app to Forte Metrics",
+  "author": "Forte Platforms <support@forteplatforms.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FortePlatforms/SDK.git"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "prom-client": ">=14"
+  },
+  "peerDependenciesMeta": {
+    "prom-client": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.0",
+    "@types/node": "^20"
+  },
+  "files": [
+    "dist"
+  ]
+}

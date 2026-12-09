@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.forteplatforms</groupId>
+        <artifactId>sdk-metrics-adapters-parent</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>sdk-micrometer-adapter</artifactId>
+    <packaging>jar</packaging>
+
+    <name>Forte Micrometer adapter</name>
+    <description>Push metrics from a Micrometer MeterRegistry to Forte Metrics</description>
+    <url>https://forteplatforms.com</url>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.forteplatforms</groupId>
+            <artifactId>sdk-prometheus-adapter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-core</artifactId>
+            <scope>provided</scope>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifestEntries>
+                            <Automatic-Module-Name>com.forteplatforms.metrics.micrometer</Automatic-Module-Name>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

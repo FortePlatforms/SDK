@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.forteplatforms</groupId>
+        <artifactId>sdk-metrics-adapters-parent</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>sdk-prometheus-adapter</artifactId>
+    <packaging>jar</packaging>
+
+    <name>Forte Prometheus adapter</name>
+    <description>Push metrics from a Prometheus Java client registry or a local /metrics endpoint to Forte Metrics</description>
+    <url>https://forteplatforms.com</url>
+
+    <dependencies>
+        <!-- Only needed for registry mode; scrape mode and custom sources run without it. -->
+        <dependency>
+            <groupId>io.prometheus</groupId>
+            <artifactId>prometheus-metrics-model</artifactId>
+            <scope>provided</scope>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifestEntries>
+                            <Automatic-Module-Name>com.forteplatforms.metrics</Automatic-Module-Name>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
