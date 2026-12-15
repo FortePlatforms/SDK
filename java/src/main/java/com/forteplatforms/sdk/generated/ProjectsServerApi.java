@@ -105,6 +105,7 @@ import com.forteplatforms.sdk.generated.model.PaginatedResponseActionInvocationO
 import com.forteplatforms.sdk.generated.model.PaginatedResponseBlockedRequestGroup;
 import com.forteplatforms.sdk.generated.model.PaginatedResponseBlockedRequestSample;
 import com.forteplatforms.sdk.generated.model.PaginatedResponseGetWebAppInvocationResponse;
+import com.forteplatforms.sdk.generated.model.PaginatedResponseListPaymentLocationsResponse;
 import com.forteplatforms.sdk.generated.model.PaginatedResponseLogLineObject;
 import com.forteplatforms.sdk.generated.model.PaginatedResponsePaymentObject;
 import com.forteplatforms.sdk.generated.model.PaginatedResponsePaymentTriggerInvocation;
@@ -14028,6 +14029,169 @@ public class ProjectsServerApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("page", page));
     localVarQueryParameterBaseName = "pageSize";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("pageSize", pageSize));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "*/*");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param minTime  (required)
+   * @param maxTime  (required)
+   * @param usStates  (optional, default to false)
+   * @param nextToken  (optional)
+   * @return PaginatedResponseListPaymentLocationsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public PaginatedResponseListPaymentLocationsResponse listPaymentLocations(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull OffsetDateTime minTime, @javax.annotation.Nonnull OffsetDateTime maxTime, @javax.annotation.Nullable Boolean usStates, @javax.annotation.Nullable String nextToken) throws ApiException {
+    return listPaymentLocations(projectId, minTime, maxTime, usStates, nextToken, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param minTime  (required)
+   * @param maxTime  (required)
+   * @param usStates  (optional, default to false)
+   * @param nextToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return PaginatedResponseListPaymentLocationsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public PaginatedResponseListPaymentLocationsResponse listPaymentLocations(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull OffsetDateTime minTime, @javax.annotation.Nonnull OffsetDateTime maxTime, @javax.annotation.Nullable Boolean usStates, @javax.annotation.Nullable String nextToken, Map<String, String> headers) throws ApiException {
+    ApiResponse<PaginatedResponseListPaymentLocationsResponse> localVarResponse = listPaymentLocationsWithHttpInfo(projectId, minTime, maxTime, usStates, nextToken, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param minTime  (required)
+   * @param maxTime  (required)
+   * @param usStates  (optional, default to false)
+   * @param nextToken  (optional)
+   * @return ApiResponse&lt;PaginatedResponseListPaymentLocationsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<PaginatedResponseListPaymentLocationsResponse> listPaymentLocationsWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull OffsetDateTime minTime, @javax.annotation.Nonnull OffsetDateTime maxTime, @javax.annotation.Nullable Boolean usStates, @javax.annotation.Nullable String nextToken) throws ApiException {
+    return listPaymentLocationsWithHttpInfo(projectId, minTime, maxTime, usStates, nextToken, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param minTime  (required)
+   * @param maxTime  (required)
+   * @param usStates  (optional, default to false)
+   * @param nextToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;PaginatedResponseListPaymentLocationsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<PaginatedResponseListPaymentLocationsResponse> listPaymentLocationsWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull OffsetDateTime minTime, @javax.annotation.Nonnull OffsetDateTime maxTime, @javax.annotation.Nullable Boolean usStates, @javax.annotation.Nullable String nextToken, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = listPaymentLocationsRequestBuilder(projectId, minTime, maxTime, usStates, nextToken, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("listPaymentLocations", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<PaginatedResponseListPaymentLocationsResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        PaginatedResponseListPaymentLocationsResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<PaginatedResponseListPaymentLocationsResponse>() {});
+        
+
+        return new ApiResponse<PaginatedResponseListPaymentLocationsResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder listPaymentLocationsRequestBuilder(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull OffsetDateTime minTime, @javax.annotation.Nonnull OffsetDateTime maxTime, @javax.annotation.Nullable Boolean usStates, @javax.annotation.Nullable String nextToken, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'projectId' is set
+    if (projectId == null) {
+      throw new ApiException(400, "Missing the required parameter 'projectId' when calling listPaymentLocations");
+    }
+    // verify the required parameter 'minTime' is set
+    if (minTime == null) {
+      throw new ApiException(400, "Missing the required parameter 'minTime' when calling listPaymentLocations");
+    }
+    // verify the required parameter 'maxTime' is set
+    if (maxTime == null) {
+      throw new ApiException(400, "Missing the required parameter 'maxTime' when calling listPaymentLocations");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/projects/{projectId}/payments/analytics/locations"
+        .replace("{projectId}", ApiClient.urlEncode(projectId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "minTime";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("minTime", minTime));
+    localVarQueryParameterBaseName = "maxTime";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("maxTime", maxTime));
+    localVarQueryParameterBaseName = "usStates";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("usStates", usStates));
+    localVarQueryParameterBaseName = "nextToken";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("nextToken", nextToken));
 
     if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
       StringJoiner queryJoiner = new StringJoiner("&");

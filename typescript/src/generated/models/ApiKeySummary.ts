@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { AccountPermissionsObject } from './AccountPermissionsObject';
+import {
+    AccountPermissionsObjectFromJSON,
+    AccountPermissionsObjectFromJSONTyped,
+    AccountPermissionsObjectToJSON,
+    AccountPermissionsObjectToJSONTyped,
+} from './AccountPermissionsObject';
+
 /**
  * 
  * @export
@@ -43,6 +51,18 @@ export interface ApiKeySummary {
      * @memberof ApiKeySummary
      */
     expirationTime?: Date | null;
+    /**
+     * 
+     * @type {AccountPermissionsObject}
+     * @memberof ApiKeySummary
+     */
+    permissions?: AccountPermissionsObject;
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiKeySummary
+     */
+    createdByAccountId?: string | null;
 }
 
 /**
@@ -66,6 +86,8 @@ export function ApiKeySummaryFromJSONTyped(json: any, ignoreDiscriminator: boole
         'keyName': json['keyName'] == null ? undefined : json['keyName'],
         'creationTime': json['creationTime'] == null ? undefined : (new Date(json['creationTime'])),
         'expirationTime': json['expirationTime'] == null ? undefined : (new Date(json['expirationTime'])),
+        'permissions': json['permissions'] == null ? undefined : AccountPermissionsObjectFromJSON(json['permissions']),
+        'createdByAccountId': json['createdByAccountId'] == null ? undefined : json['createdByAccountId'],
     };
 }
 
@@ -84,6 +106,8 @@ export function ApiKeySummaryToJSONTyped(value?: ApiKeySummary | null, ignoreDis
         'keyName': value['keyName'],
         'creationTime': value['creationTime'] == null ? value['creationTime'] : value['creationTime'].toISOString(),
         'expirationTime': value['expirationTime'] == null ? value['expirationTime'] : value['expirationTime'].toISOString(),
+        'permissions': AccountPermissionsObjectToJSON(value['permissions']),
+        'createdByAccountId': value['createdByAccountId'],
     };
 }
 

@@ -43,7 +43,8 @@ import com.forteplatforms.sdk.generated.invoker.ApiClient;
   PasswordConfig.JSON_PROPERTY_REQUIRE_DIGIT,
   PasswordConfig.JSON_PROPERTY_REQUIRE_SYMBOL,
   PasswordConfig.JSON_PROPERTY_RESET_MODE,
-  PasswordConfig.JSON_PROPERTY_RESET_LINK_TARGET_URL
+  PasswordConfig.JSON_PROPERTY_RESET_LINK_TARGET_URL,
+  PasswordConfig.JSON_PROPERTY_REQUIRE_CURRENT_PASSWORD_ON_CHANGE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class PasswordConfig {
@@ -102,6 +103,9 @@ public class PasswordConfig {
 
   public static final String JSON_PROPERTY_RESET_LINK_TARGET_URL = "resetLinkTargetUrl";
   private JsonNullable<String> resetLinkTargetUrl = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_REQUIRE_CURRENT_PASSWORD_ON_CHANGE = "requireCurrentPasswordOnChange";
+  private JsonNullable<Boolean> requireCurrentPasswordOnChange = JsonNullable.<Boolean>undefined();
 
   public PasswordConfig() { 
   }
@@ -330,6 +334,38 @@ public class PasswordConfig {
   }
 
 
+  public PasswordConfig requireCurrentPasswordOnChange(@javax.annotation.Nullable Boolean requireCurrentPasswordOnChange) {
+    this.requireCurrentPasswordOnChange = JsonNullable.<Boolean>of(requireCurrentPasswordOnChange);
+    return this;
+  }
+
+  /**
+   * Get requireCurrentPasswordOnChange
+   * @return requireCurrentPasswordOnChange
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+  public Boolean getRequireCurrentPasswordOnChange() {
+        return requireCurrentPasswordOnChange.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_REQUIRE_CURRENT_PASSWORD_ON_CHANGE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Boolean> getRequireCurrentPasswordOnChange_JsonNullable() {
+    return requireCurrentPasswordOnChange;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_REQUIRE_CURRENT_PASSWORD_ON_CHANGE)
+  public void setRequireCurrentPasswordOnChange_JsonNullable(JsonNullable<Boolean> requireCurrentPasswordOnChange) {
+    this.requireCurrentPasswordOnChange = requireCurrentPasswordOnChange;
+  }
+
+  public void setRequireCurrentPasswordOnChange(@javax.annotation.Nullable Boolean requireCurrentPasswordOnChange) {
+    this.requireCurrentPasswordOnChange = JsonNullable.<Boolean>of(requireCurrentPasswordOnChange);
+  }
+
+
   /**
    * Return true if this PasswordConfig object is equal to o.
    */
@@ -348,7 +384,8 @@ public class PasswordConfig {
         equalsNullable(this.requireDigit, passwordConfig.requireDigit) &&
         equalsNullable(this.requireSymbol, passwordConfig.requireSymbol) &&
         equalsNullable(this.resetMode, passwordConfig.resetMode) &&
-        equalsNullable(this.resetLinkTargetUrl, passwordConfig.resetLinkTargetUrl);
+        equalsNullable(this.resetLinkTargetUrl, passwordConfig.resetLinkTargetUrl) &&
+        equalsNullable(this.requireCurrentPasswordOnChange, passwordConfig.requireCurrentPasswordOnChange);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -357,7 +394,7 @@ public class PasswordConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(minLength), hashCodeNullable(requireUppercase), hashCodeNullable(requireLowercase), hashCodeNullable(requireDigit), hashCodeNullable(requireSymbol), hashCodeNullable(resetMode), hashCodeNullable(resetLinkTargetUrl));
+    return Objects.hash(hashCodeNullable(minLength), hashCodeNullable(requireUppercase), hashCodeNullable(requireLowercase), hashCodeNullable(requireDigit), hashCodeNullable(requireSymbol), hashCodeNullable(resetMode), hashCodeNullable(resetLinkTargetUrl), hashCodeNullable(requireCurrentPasswordOnChange));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -378,6 +415,7 @@ public class PasswordConfig {
     sb.append("    requireSymbol: ").append(toIndentedString(requireSymbol)).append("\n");
     sb.append("    resetMode: ").append(toIndentedString(resetMode)).append("\n");
     sb.append("    resetLinkTargetUrl: ").append(toIndentedString(resetLinkTargetUrl)).append("\n");
+    sb.append("    requireCurrentPasswordOnChange: ").append(toIndentedString(requireCurrentPasswordOnChange)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -455,6 +493,11 @@ public class PasswordConfig {
     // add `resetLinkTargetUrl` to the URL query string
     if (getResetLinkTargetUrl() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sresetLinkTargetUrl%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getResetLinkTargetUrl()))));
+    }
+
+    // add `requireCurrentPasswordOnChange` to the URL query string
+    if (getRequireCurrentPasswordOnChange() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%srequireCurrentPasswordOnChange%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRequireCurrentPasswordOnChange()))));
     }
 
     return joiner.toString();

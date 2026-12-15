@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { AccountPermissionsObject } from './AccountPermissionsObject';
+import {
+    AccountPermissionsObjectFromJSON,
+    AccountPermissionsObjectFromJSONTyped,
+    AccountPermissionsObjectToJSON,
+    AccountPermissionsObjectToJSONTyped,
+} from './AccountPermissionsObject';
+
 /**
  * 
  * @export
@@ -31,6 +39,12 @@ export interface CreateProjectApiKeyRequest {
      * @memberof CreateProjectApiKeyRequest
      */
     expirationTime?: Date | null;
+    /**
+     * 
+     * @type {AccountPermissionsObject}
+     * @memberof CreateProjectApiKeyRequest
+     */
+    permissions?: AccountPermissionsObject;
 }
 
 /**
@@ -53,6 +67,7 @@ export function CreateProjectApiKeyRequestFromJSONTyped(json: any, ignoreDiscrim
         
         'keyName': json['keyName'],
         'expirationTime': json['expirationTime'] == null ? undefined : (new Date(json['expirationTime'])),
+        'permissions': json['permissions'] == null ? undefined : AccountPermissionsObjectFromJSON(json['permissions']),
     };
 }
 
@@ -69,6 +84,7 @@ export function CreateProjectApiKeyRequestToJSONTyped(value?: CreateProjectApiKe
         
         'keyName': value['keyName'],
         'expirationTime': value['expirationTime'] == null ? value['expirationTime'] : value['expirationTime'].toISOString(),
+        'permissions': AccountPermissionsObjectToJSON(value['permissions']),
     };
 }
 

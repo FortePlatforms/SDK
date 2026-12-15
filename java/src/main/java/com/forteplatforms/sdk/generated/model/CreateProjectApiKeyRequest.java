@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.forteplatforms.sdk.generated.model.AccountPermissionsObject;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -39,7 +40,8 @@ import com.forteplatforms.sdk.generated.invoker.ApiClient;
  */
 @JsonPropertyOrder({
   CreateProjectApiKeyRequest.JSON_PROPERTY_KEY_NAME,
-  CreateProjectApiKeyRequest.JSON_PROPERTY_EXPIRATION_TIME
+  CreateProjectApiKeyRequest.JSON_PROPERTY_EXPIRATION_TIME,
+  CreateProjectApiKeyRequest.JSON_PROPERTY_PERMISSIONS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class CreateProjectApiKeyRequest {
@@ -49,6 +51,10 @@ public class CreateProjectApiKeyRequest {
 
   public static final String JSON_PROPERTY_EXPIRATION_TIME = "expirationTime";
   private JsonNullable<OffsetDateTime> expirationTime = JsonNullable.<OffsetDateTime>undefined();
+
+  public static final String JSON_PROPERTY_PERMISSIONS = "permissions";
+  @javax.annotation.Nullable
+  private AccountPermissionsObject permissions;
 
   public CreateProjectApiKeyRequest() { 
   }
@@ -109,6 +115,30 @@ public class CreateProjectApiKeyRequest {
   }
 
 
+  public CreateProjectApiKeyRequest permissions(@javax.annotation.Nullable AccountPermissionsObject permissions) {
+    this.permissions = permissions;
+    return this;
+  }
+
+  /**
+   * Get permissions
+   * @return permissions
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PERMISSIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AccountPermissionsObject getPermissions() {
+    return permissions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PERMISSIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPermissions(@javax.annotation.Nullable AccountPermissionsObject permissions) {
+    this.permissions = permissions;
+  }
+
+
   /**
    * Return true if this CreateProjectApiKeyRequest object is equal to o.
    */
@@ -122,7 +152,8 @@ public class CreateProjectApiKeyRequest {
     }
     CreateProjectApiKeyRequest createProjectApiKeyRequest = (CreateProjectApiKeyRequest) o;
     return Objects.equals(this.keyName, createProjectApiKeyRequest.keyName) &&
-        equalsNullable(this.expirationTime, createProjectApiKeyRequest.expirationTime);
+        equalsNullable(this.expirationTime, createProjectApiKeyRequest.expirationTime) &&
+        Objects.equals(this.permissions, createProjectApiKeyRequest.permissions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -131,7 +162,7 @@ public class CreateProjectApiKeyRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(keyName, hashCodeNullable(expirationTime));
+    return Objects.hash(keyName, hashCodeNullable(expirationTime), permissions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -147,6 +178,7 @@ public class CreateProjectApiKeyRequest {
     sb.append("class CreateProjectApiKeyRequest {\n");
     sb.append("    keyName: ").append(toIndentedString(keyName)).append("\n");
     sb.append("    expirationTime: ").append(toIndentedString(expirationTime)).append("\n");
+    sb.append("    permissions: ").append(toIndentedString(permissions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -199,6 +231,11 @@ public class CreateProjectApiKeyRequest {
     // add `expirationTime` to the URL query string
     if (getExpirationTime() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sexpirationTime%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExpirationTime()))));
+    }
+
+    // add `permissions` to the URL query string
+    if (getPermissions() != null) {
+      joiner.add(getPermissions().toUrlQueryString(prefix + "permissions" + suffix));
     }
 
     return joiner.toString();

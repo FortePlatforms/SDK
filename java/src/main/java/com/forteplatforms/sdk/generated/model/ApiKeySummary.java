@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.forteplatforms.sdk.generated.model.AccountPermissionsObject;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -41,7 +42,9 @@ import com.forteplatforms.sdk.generated.invoker.ApiClient;
   ApiKeySummary.JSON_PROPERTY_ID,
   ApiKeySummary.JSON_PROPERTY_KEY_NAME,
   ApiKeySummary.JSON_PROPERTY_CREATION_TIME,
-  ApiKeySummary.JSON_PROPERTY_EXPIRATION_TIME
+  ApiKeySummary.JSON_PROPERTY_EXPIRATION_TIME,
+  ApiKeySummary.JSON_PROPERTY_PERMISSIONS,
+  ApiKeySummary.JSON_PROPERTY_CREATED_BY_ACCOUNT_ID
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class ApiKeySummary {
@@ -59,6 +62,13 @@ public class ApiKeySummary {
 
   public static final String JSON_PROPERTY_EXPIRATION_TIME = "expirationTime";
   private JsonNullable<OffsetDateTime> expirationTime = JsonNullable.<OffsetDateTime>undefined();
+
+  public static final String JSON_PROPERTY_PERMISSIONS = "permissions";
+  @javax.annotation.Nullable
+  private AccountPermissionsObject permissions;
+
+  public static final String JSON_PROPERTY_CREATED_BY_ACCOUNT_ID = "createdByAccountId";
+  private JsonNullable<String> createdByAccountId = JsonNullable.<String>undefined();
 
   public ApiKeySummary() { 
   }
@@ -167,6 +177,62 @@ public class ApiKeySummary {
   }
 
 
+  public ApiKeySummary permissions(@javax.annotation.Nullable AccountPermissionsObject permissions) {
+    this.permissions = permissions;
+    return this;
+  }
+
+  /**
+   * Get permissions
+   * @return permissions
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PERMISSIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AccountPermissionsObject getPermissions() {
+    return permissions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PERMISSIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPermissions(@javax.annotation.Nullable AccountPermissionsObject permissions) {
+    this.permissions = permissions;
+  }
+
+
+  public ApiKeySummary createdByAccountId(@javax.annotation.Nullable String createdByAccountId) {
+    this.createdByAccountId = JsonNullable.<String>of(createdByAccountId);
+    return this;
+  }
+
+  /**
+   * Get createdByAccountId
+   * @return createdByAccountId
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+  public String getCreatedByAccountId() {
+        return createdByAccountId.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_CREATED_BY_ACCOUNT_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getCreatedByAccountId_JsonNullable() {
+    return createdByAccountId;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_CREATED_BY_ACCOUNT_ID)
+  public void setCreatedByAccountId_JsonNullable(JsonNullable<String> createdByAccountId) {
+    this.createdByAccountId = createdByAccountId;
+  }
+
+  public void setCreatedByAccountId(@javax.annotation.Nullable String createdByAccountId) {
+    this.createdByAccountId = JsonNullable.<String>of(createdByAccountId);
+  }
+
+
   /**
    * Return true if this ApiKeySummary object is equal to o.
    */
@@ -182,7 +248,9 @@ public class ApiKeySummary {
     return Objects.equals(this.id, apiKeySummary.id) &&
         Objects.equals(this.keyName, apiKeySummary.keyName) &&
         Objects.equals(this.creationTime, apiKeySummary.creationTime) &&
-        equalsNullable(this.expirationTime, apiKeySummary.expirationTime);
+        equalsNullable(this.expirationTime, apiKeySummary.expirationTime) &&
+        Objects.equals(this.permissions, apiKeySummary.permissions) &&
+        equalsNullable(this.createdByAccountId, apiKeySummary.createdByAccountId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -191,7 +259,7 @@ public class ApiKeySummary {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, keyName, creationTime, hashCodeNullable(expirationTime));
+    return Objects.hash(id, keyName, creationTime, hashCodeNullable(expirationTime), permissions, hashCodeNullable(createdByAccountId));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -209,6 +277,8 @@ public class ApiKeySummary {
     sb.append("    keyName: ").append(toIndentedString(keyName)).append("\n");
     sb.append("    creationTime: ").append(toIndentedString(creationTime)).append("\n");
     sb.append("    expirationTime: ").append(toIndentedString(expirationTime)).append("\n");
+    sb.append("    permissions: ").append(toIndentedString(permissions)).append("\n");
+    sb.append("    createdByAccountId: ").append(toIndentedString(createdByAccountId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -271,6 +341,16 @@ public class ApiKeySummary {
     // add `expirationTime` to the URL query string
     if (getExpirationTime() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sexpirationTime%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExpirationTime()))));
+    }
+
+    // add `permissions` to the URL query string
+    if (getPermissions() != null) {
+      joiner.add(getPermissions().toUrlQueryString(prefix + "permissions" + suffix));
+    }
+
+    // add `createdByAccountId` to the URL query string
+    if (getCreatedByAccountId() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%screatedByAccountId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCreatedByAccountId()))));
     }
 
     return joiner.toString();

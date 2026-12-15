@@ -43,6 +43,7 @@ import com.forteplatforms.sdk.generated.invoker.ApiClient;
 @JsonPropertyOrder({
   PaymentFilter.JSON_PROPERTY_MIN_TIME,
   PaymentFilter.JSON_PROPERTY_MAX_TIME,
+  PaymentFilter.JSON_PROPERTY_BUYER_STATE,
   PaymentFilter.JSON_PROPERTY_STATES,
   PaymentFilter.JSON_PROPERTY_NOT_STATES,
   PaymentFilter.JSON_PROPERTY_USER_ID,
@@ -66,6 +67,9 @@ public class PaymentFilter {
 
   public static final String JSON_PROPERTY_MAX_TIME = "maxTime";
   private JsonNullable<OffsetDateTime> maxTime = JsonNullable.<OffsetDateTime>undefined();
+
+  public static final String JSON_PROPERTY_BUYER_STATE = "buyerState";
+  private JsonNullable<String> buyerState = JsonNullable.<String>undefined();
 
   /**
    * Gets or Sets states
@@ -303,6 +307,38 @@ public class PaymentFilter {
 
   public void setMaxTime(@javax.annotation.Nullable OffsetDateTime maxTime) {
     this.maxTime = JsonNullable.<OffsetDateTime>of(maxTime);
+  }
+
+
+  public PaymentFilter buyerState(@javax.annotation.Nullable String buyerState) {
+    this.buyerState = JsonNullable.<String>of(buyerState);
+    return this;
+  }
+
+  /**
+   * Get buyerState
+   * @return buyerState
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+  public String getBuyerState() {
+        return buyerState.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_BUYER_STATE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getBuyerState_JsonNullable() {
+    return buyerState;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_BUYER_STATE)
+  public void setBuyerState_JsonNullable(JsonNullable<String> buyerState) {
+    this.buyerState = buyerState;
+  }
+
+  public void setBuyerState(@javax.annotation.Nullable String buyerState) {
+    this.buyerState = JsonNullable.<String>of(buyerState);
   }
 
 
@@ -908,6 +944,7 @@ public class PaymentFilter {
     PaymentFilter paymentFilter = (PaymentFilter) o;
     return equalsNullable(this.minTime, paymentFilter.minTime) &&
         equalsNullable(this.maxTime, paymentFilter.maxTime) &&
+        equalsNullable(this.buyerState, paymentFilter.buyerState) &&
         equalsNullable(this.states, paymentFilter.states) &&
         equalsNullable(this.notStates, paymentFilter.notStates) &&
         equalsNullable(this.userId, paymentFilter.userId) &&
@@ -931,7 +968,7 @@ public class PaymentFilter {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(minTime), hashCodeNullable(maxTime), hashCodeNullable(states), hashCodeNullable(notStates), hashCodeNullable(userId), hashCodeNullable(userIds), hashCodeNullable(notUserIds), hashCodeNullable(ids), hashCodeNullable(notIds), hashCodeNullable(subscription), hashCodeNullable(taxCalculationStatuses), hashCodeNullable(lineItemDescription), hashCodeNullable(lineItemDescriptions), hashCodeNullable(notLineItemDescriptions), hashCodeNullable(productGroupBy), hashCodeNullable(productKey), hashCodeNullable(productMetadataKey));
+    return Objects.hash(hashCodeNullable(minTime), hashCodeNullable(maxTime), hashCodeNullable(buyerState), hashCodeNullable(states), hashCodeNullable(notStates), hashCodeNullable(userId), hashCodeNullable(userIds), hashCodeNullable(notUserIds), hashCodeNullable(ids), hashCodeNullable(notIds), hashCodeNullable(subscription), hashCodeNullable(taxCalculationStatuses), hashCodeNullable(lineItemDescription), hashCodeNullable(lineItemDescriptions), hashCodeNullable(notLineItemDescriptions), hashCodeNullable(productGroupBy), hashCodeNullable(productKey), hashCodeNullable(productMetadataKey));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -947,6 +984,7 @@ public class PaymentFilter {
     sb.append("class PaymentFilter {\n");
     sb.append("    minTime: ").append(toIndentedString(minTime)).append("\n");
     sb.append("    maxTime: ").append(toIndentedString(maxTime)).append("\n");
+    sb.append("    buyerState: ").append(toIndentedString(buyerState)).append("\n");
     sb.append("    states: ").append(toIndentedString(states)).append("\n");
     sb.append("    notStates: ").append(toIndentedString(notStates)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
@@ -1014,6 +1052,11 @@ public class PaymentFilter {
     // add `maxTime` to the URL query string
     if (getMaxTime() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%smaxTime%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaxTime()))));
+    }
+
+    // add `buyerState` to the URL query string
+    if (getBuyerState() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sbuyerState%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getBuyerState()))));
     }
 
     // add `states` to the URL query string

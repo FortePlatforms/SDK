@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,13 +28,23 @@ class TestInvocationRequest(BaseModel):
     """
     TestInvocationRequest
     """ # noqa: E501
-    path: StrictStr
+    path: Annotated[str, Field(strict=True)]
     http_method: StrictStr = Field(alias="httpMethod")
     headers: Optional[Dict[str, StrictStr]] = None
     body: Optional[StrictStr] = None
     auth_mode: StrictStr = Field(alias="authMode")
     session_token: Optional[StrictStr] = Field(default=None, alias="sessionToken")
     __properties: ClassVar[List[str]] = ["path", "httpMethod", "headers", "body", "authMode", "sessionToken"]
+
+    @field_validator('path')
+    def path_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^\/.*", value):
+            raise ValueError(r"must validate the regular expression /^\/.*/")
+        return value
 
     @field_validator('auth_mode')
     def auth_mode_validate_enum(cls, value):

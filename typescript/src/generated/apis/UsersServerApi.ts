@@ -54,26 +54,6 @@ import {
     ContentObjectToJSON,
 } from '../models/ContentObject';
 import {
-    type CreateCheckoutPreviewRequest,
-    CreateCheckoutPreviewRequestFromJSON,
-    CreateCheckoutPreviewRequestToJSON,
-} from '../models/CreateCheckoutPreviewRequest';
-import {
-    type CreateCheckoutPreviewResponse,
-    CreateCheckoutPreviewResponseFromJSON,
-    CreateCheckoutPreviewResponseToJSON,
-} from '../models/CreateCheckoutPreviewResponse';
-import {
-    type CreateCheckoutRequest,
-    CreateCheckoutRequestFromJSON,
-    CreateCheckoutRequestToJSON,
-} from '../models/CreateCheckoutRequest';
-import {
-    type CreateCheckoutResponse,
-    CreateCheckoutResponseFromJSON,
-    CreateCheckoutResponseToJSON,
-} from '../models/CreateCheckoutResponse';
-import {
     type CreateContentUploadLinkRequest,
     CreateContentUploadLinkRequestFromJSON,
     CreateContentUploadLinkRequestToJSON,
@@ -109,45 +89,10 @@ import {
     CreatePaymentMethodResponseToJSON,
 } from '../models/CreatePaymentMethodResponse';
 import {
-    type CreatePaymentPreviewRequest,
-    CreatePaymentPreviewRequestFromJSON,
-    CreatePaymentPreviewRequestToJSON,
-} from '../models/CreatePaymentPreviewRequest';
-import {
-    type CreatePaymentPreviewResponse,
-    CreatePaymentPreviewResponseFromJSON,
-    CreatePaymentPreviewResponseToJSON,
-} from '../models/CreatePaymentPreviewResponse';
-import {
-    type CreatePaymentRequest,
-    CreatePaymentRequestFromJSON,
-    CreatePaymentRequestToJSON,
-} from '../models/CreatePaymentRequest';
-import {
-    type CreatePaymentResponse,
-    CreatePaymentResponseFromJSON,
-    CreatePaymentResponseToJSON,
-} from '../models/CreatePaymentResponse';
-import {
-    type CreateSubscriptionPreviewRequest,
-    CreateSubscriptionPreviewRequestFromJSON,
-    CreateSubscriptionPreviewRequestToJSON,
-} from '../models/CreateSubscriptionPreviewRequest';
-import {
     type CreateSubscriptionPreviewResponse,
     CreateSubscriptionPreviewResponseFromJSON,
     CreateSubscriptionPreviewResponseToJSON,
 } from '../models/CreateSubscriptionPreviewResponse';
-import {
-    type CreateSubscriptionRequest,
-    CreateSubscriptionRequestFromJSON,
-    CreateSubscriptionRequestToJSON,
-} from '../models/CreateSubscriptionRequest';
-import {
-    type CreateSubscriptionResponse,
-    CreateSubscriptionResponseFromJSON,
-    CreateSubscriptionResponseToJSON,
-} from '../models/CreateSubscriptionResponse';
 import {
     type CreateUserInviteRequest,
     CreateUserInviteRequestFromJSON,
@@ -563,50 +508,14 @@ export interface UpdateMySubscriptionRequest {
     authorization?: string;
 }
 
-export interface UsersCreateCheckoutRequest {
-    projectId: string;
-    createCheckoutRequest: CreateCheckoutRequest;
-    authorization?: string;
-}
-
-export interface UsersCreateCheckoutPreviewRequest {
-    projectId: string;
-    createCheckoutPreviewRequest: CreateCheckoutPreviewRequest;
-    authorization?: string;
-}
-
 export interface UsersCreateContentUploadLinkRequest {
     projectId: string;
     createContentUploadLinkRequest: CreateContentUploadLinkRequest;
     authorization?: string;
 }
 
-export interface UsersCreatePaymentRequest {
-    projectId: string;
-    createPaymentRequest: CreatePaymentRequest;
-    authorization?: string;
-}
-
 export interface UsersCreatePaymentMethodRequest {
     projectId: string;
-    authorization?: string;
-}
-
-export interface UsersCreatePaymentPreviewRequest {
-    projectId: string;
-    createPaymentPreviewRequest: CreatePaymentPreviewRequest;
-    authorization?: string;
-}
-
-export interface UsersCreateSubscriptionRequest {
-    projectId: string;
-    createSubscriptionRequest: CreateSubscriptionRequest;
-    authorization?: string;
-}
-
-export interface UsersCreateSubscriptionPreviewRequest {
-    projectId: string;
-    createSubscriptionPreviewRequest: CreateSubscriptionPreviewRequest;
     authorization?: string;
 }
 
@@ -2870,124 +2779,6 @@ export class UsersServerApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for usersCreateCheckout without sending the request
-     */
-    async usersCreateCheckoutRequestOpts(requestParameters: UsersCreateCheckoutRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError(
-                'projectId',
-                'Required parameter "projectId" was null or undefined when calling usersCreateCheckout().'
-            );
-        }
-
-        if (requestParameters['createCheckoutRequest'] == null) {
-            throw new runtime.RequiredError(
-                'createCheckoutRequest',
-                'Required parameter "createCheckoutRequest" was null or undefined when calling usersCreateCheckout().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        if (requestParameters['authorization'] != null) {
-            headerParameters['Authorization'] = String(requestParameters['authorization']);
-        }
-
-        if (headerParameters['Idempotency-Key'] == null) {
-            headerParameters['Idempotency-Key'] = forteIdempotencyKey();
-        }
-
-
-        let urlPath = `/api/v1/{projectId}/users/me/checkouts`;
-        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: CreateCheckoutRequestToJSON(requestParameters['createCheckoutRequest']),
-        };
-    }
-
-    /**
-     */
-    async usersCreateCheckoutRaw(requestParameters: UsersCreateCheckoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCheckoutResponse>> {
-        const requestOptions = await this.usersCreateCheckoutRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCheckoutResponseFromJSON(jsonValue));
-    }
-
-    /**
-     */
-    async usersCreateCheckout(requestParameters: UsersCreateCheckoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCheckoutResponse> {
-        const response = await this.usersCreateCheckoutRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for usersCreateCheckoutPreview without sending the request
-     */
-    async usersCreateCheckoutPreviewRequestOpts(requestParameters: UsersCreateCheckoutPreviewRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError(
-                'projectId',
-                'Required parameter "projectId" was null or undefined when calling usersCreateCheckoutPreview().'
-            );
-        }
-
-        if (requestParameters['createCheckoutPreviewRequest'] == null) {
-            throw new runtime.RequiredError(
-                'createCheckoutPreviewRequest',
-                'Required parameter "createCheckoutPreviewRequest" was null or undefined when calling usersCreateCheckoutPreview().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        if (requestParameters['authorization'] != null) {
-            headerParameters['Authorization'] = String(requestParameters['authorization']);
-        }
-
-
-        let urlPath = `/api/v1/{projectId}/users/me/checkouts/preview`;
-        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: CreateCheckoutPreviewRequestToJSON(requestParameters['createCheckoutPreviewRequest']),
-        };
-    }
-
-    /**
-     */
-    async usersCreateCheckoutPreviewRaw(requestParameters: UsersCreateCheckoutPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCheckoutPreviewResponse>> {
-        const requestOptions = await this.usersCreateCheckoutPreviewRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCheckoutPreviewResponseFromJSON(jsonValue));
-    }
-
-    /**
-     */
-    async usersCreateCheckoutPreview(requestParameters: UsersCreateCheckoutPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCheckoutPreviewResponse> {
-        const response = await this.usersCreateCheckoutPreviewRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
      * Creates request options for usersCreateContentUploadLink without sending the request
      */
     async usersCreateContentUploadLinkRequestOpts(requestParameters: UsersCreateContentUploadLinkRequest): Promise<runtime.RequestOpts> {
@@ -3045,67 +2836,6 @@ export class UsersServerApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for usersCreatePayment without sending the request
-     */
-    async usersCreatePaymentRequestOpts(requestParameters: UsersCreatePaymentRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError(
-                'projectId',
-                'Required parameter "projectId" was null or undefined when calling usersCreatePayment().'
-            );
-        }
-
-        if (requestParameters['createPaymentRequest'] == null) {
-            throw new runtime.RequiredError(
-                'createPaymentRequest',
-                'Required parameter "createPaymentRequest" was null or undefined when calling usersCreatePayment().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        if (requestParameters['authorization'] != null) {
-            headerParameters['Authorization'] = String(requestParameters['authorization']);
-        }
-
-        if (headerParameters['Idempotency-Key'] == null) {
-            headerParameters['Idempotency-Key'] = forteIdempotencyKey();
-        }
-
-
-        let urlPath = `/api/v1/{projectId}/users/me/payments`;
-        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: CreatePaymentRequestToJSON(requestParameters['createPaymentRequest']),
-        };
-    }
-
-    /**
-     */
-    async usersCreatePaymentRaw(requestParameters: UsersCreatePaymentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreatePaymentResponse>> {
-        const requestOptions = await this.usersCreatePaymentRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreatePaymentResponseFromJSON(jsonValue));
-    }
-
-    /**
-     */
-    async usersCreatePayment(requestParameters: UsersCreatePaymentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreatePaymentResponse> {
-        const response = await this.usersCreatePaymentRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
      * Creates request options for usersCreatePaymentMethod without sending the request
      */
     async usersCreatePaymentMethodRequestOpts(requestParameters: UsersCreatePaymentMethodRequest): Promise<runtime.RequestOpts> {
@@ -3153,181 +2883,6 @@ export class UsersServerApi extends runtime.BaseAPI {
      */
     async usersCreatePaymentMethod(requestParameters: UsersCreatePaymentMethodRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreatePaymentMethodResponse> {
         const response = await this.usersCreatePaymentMethodRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for usersCreatePaymentPreview without sending the request
-     */
-    async usersCreatePaymentPreviewRequestOpts(requestParameters: UsersCreatePaymentPreviewRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError(
-                'projectId',
-                'Required parameter "projectId" was null or undefined when calling usersCreatePaymentPreview().'
-            );
-        }
-
-        if (requestParameters['createPaymentPreviewRequest'] == null) {
-            throw new runtime.RequiredError(
-                'createPaymentPreviewRequest',
-                'Required parameter "createPaymentPreviewRequest" was null or undefined when calling usersCreatePaymentPreview().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        if (requestParameters['authorization'] != null) {
-            headerParameters['Authorization'] = String(requestParameters['authorization']);
-        }
-
-
-        let urlPath = `/api/v1/{projectId}/users/me/payments/preview`;
-        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: CreatePaymentPreviewRequestToJSON(requestParameters['createPaymentPreviewRequest']),
-        };
-    }
-
-    /**
-     */
-    async usersCreatePaymentPreviewRaw(requestParameters: UsersCreatePaymentPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreatePaymentPreviewResponse>> {
-        const requestOptions = await this.usersCreatePaymentPreviewRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreatePaymentPreviewResponseFromJSON(jsonValue));
-    }
-
-    /**
-     */
-    async usersCreatePaymentPreview(requestParameters: UsersCreatePaymentPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreatePaymentPreviewResponse> {
-        const response = await this.usersCreatePaymentPreviewRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for usersCreateSubscription without sending the request
-     */
-    async usersCreateSubscriptionRequestOpts(requestParameters: UsersCreateSubscriptionRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError(
-                'projectId',
-                'Required parameter "projectId" was null or undefined when calling usersCreateSubscription().'
-            );
-        }
-
-        if (requestParameters['createSubscriptionRequest'] == null) {
-            throw new runtime.RequiredError(
-                'createSubscriptionRequest',
-                'Required parameter "createSubscriptionRequest" was null or undefined when calling usersCreateSubscription().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        if (requestParameters['authorization'] != null) {
-            headerParameters['Authorization'] = String(requestParameters['authorization']);
-        }
-
-        if (headerParameters['Idempotency-Key'] == null) {
-            headerParameters['Idempotency-Key'] = forteIdempotencyKey();
-        }
-
-
-        let urlPath = `/api/v1/{projectId}/users/me/subscriptions`;
-        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: CreateSubscriptionRequestToJSON(requestParameters['createSubscriptionRequest']),
-        };
-    }
-
-    /**
-     */
-    async usersCreateSubscriptionRaw(requestParameters: UsersCreateSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateSubscriptionResponse>> {
-        const requestOptions = await this.usersCreateSubscriptionRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateSubscriptionResponseFromJSON(jsonValue));
-    }
-
-    /**
-     */
-    async usersCreateSubscription(requestParameters: UsersCreateSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateSubscriptionResponse> {
-        const response = await this.usersCreateSubscriptionRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for usersCreateSubscriptionPreview without sending the request
-     */
-    async usersCreateSubscriptionPreviewRequestOpts(requestParameters: UsersCreateSubscriptionPreviewRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError(
-                'projectId',
-                'Required parameter "projectId" was null or undefined when calling usersCreateSubscriptionPreview().'
-            );
-        }
-
-        if (requestParameters['createSubscriptionPreviewRequest'] == null) {
-            throw new runtime.RequiredError(
-                'createSubscriptionPreviewRequest',
-                'Required parameter "createSubscriptionPreviewRequest" was null or undefined when calling usersCreateSubscriptionPreview().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        if (requestParameters['authorization'] != null) {
-            headerParameters['Authorization'] = String(requestParameters['authorization']);
-        }
-
-
-        let urlPath = `/api/v1/{projectId}/users/me/subscriptions/preview`;
-        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: CreateSubscriptionPreviewRequestToJSON(requestParameters['createSubscriptionPreviewRequest']),
-        };
-    }
-
-    /**
-     */
-    async usersCreateSubscriptionPreviewRaw(requestParameters: UsersCreateSubscriptionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateSubscriptionPreviewResponse>> {
-        const requestOptions = await this.usersCreateSubscriptionPreviewRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateSubscriptionPreviewResponseFromJSON(jsonValue));
-    }
-
-    /**
-     */
-    async usersCreateSubscriptionPreview(requestParameters: UsersCreateSubscriptionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateSubscriptionPreviewResponse> {
-        const response = await this.usersCreateSubscriptionPreviewRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

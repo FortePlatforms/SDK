@@ -61,6 +61,12 @@ export interface PasswordConfig {
      * @memberof PasswordConfig
      */
     resetLinkTargetUrl?: string | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof PasswordConfig
+     */
+    requireCurrentPasswordOnChange?: boolean | null;
 }
 
 
@@ -98,6 +104,7 @@ export function PasswordConfigFromJSONTyped(json: any, ignoreDiscriminator: bool
         'requireSymbol': json['requireSymbol'] == null ? undefined : json['requireSymbol'],
         'resetMode': json['resetMode'] == null ? undefined : json['resetMode'],
         'resetLinkTargetUrl': json['resetLinkTargetUrl'] == null ? undefined : json['resetLinkTargetUrl'],
+        'requireCurrentPasswordOnChange': json['requireCurrentPasswordOnChange'] == null ? undefined : json['requireCurrentPasswordOnChange'],
     };
 }
 
@@ -119,6 +126,7 @@ export function PasswordConfigToJSONTyped(value?: PasswordConfig | null, ignoreD
         'requireSymbol': value['requireSymbol'],
         'resetMode': value['resetMode'],
         'resetLinkTargetUrl': value['resetLinkTargetUrl'],
+        'requireCurrentPasswordOnChange': value['requireCurrentPasswordOnChange'],
     };
 }
 

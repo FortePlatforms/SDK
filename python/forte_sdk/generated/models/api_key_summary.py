@@ -20,6 +20,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from forte_sdk.generated.models.account_permissions_object import AccountPermissionsObject
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +33,9 @@ class ApiKeySummary(BaseModel):
     key_name: Optional[StrictStr] = Field(default=None, alias="keyName")
     creation_time: Optional[datetime] = Field(default=None, alias="creationTime")
     expiration_time: Optional[datetime] = Field(default=None, alias="expirationTime")
-    __properties: ClassVar[List[str]] = ["id", "keyName", "creationTime", "expirationTime"]
+    permissions: Optional[AccountPermissionsObject] = None
+    created_by_account_id: Optional[StrictStr] = Field(default=None, alias="createdByAccountId")
+    __properties: ClassVar[List[str]] = ["id", "keyName", "creationTime", "expirationTime", "permissions", "createdByAccountId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,10 +76,18 @@ class ApiKeySummary(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of permissions
+        if self.permissions:
+            _dict['permissions'] = self.permissions.to_dict()
         # set to None if expiration_time (nullable) is None
         # and model_fields_set contains the field
         if self.expiration_time is None and "expiration_time" in self.model_fields_set:
             _dict['expirationTime'] = None
+
+        # set to None if created_by_account_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.created_by_account_id is None and "created_by_account_id" in self.model_fields_set:
+            _dict['createdByAccountId'] = None
 
         return _dict
 
@@ -93,7 +104,9 @@ class ApiKeySummary(BaseModel):
             "id": obj.get("id"),
             "keyName": obj.get("keyName"),
             "creationTime": obj.get("creationTime"),
-            "expirationTime": obj.get("expirationTime")
+            "expirationTime": obj.get("expirationTime"),
+            "permissions": AccountPermissionsObject.from_dict(obj["permissions"]) if obj.get("permissions") is not None else None,
+            "createdByAccountId": obj.get("createdByAccountId")
         })
         return _obj
 

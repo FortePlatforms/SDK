@@ -41,6 +41,12 @@ export interface PaymentFilter {
     maxTime?: Date | null;
     /**
      * 
+     * @type {string}
+     * @memberof PaymentFilter
+     */
+    buyerState?: string | null;
+    /**
+     * 
      * @type {Array<PaymentFilterStatesType>}
      * @memberof PaymentFilter
      */
@@ -190,6 +196,7 @@ export function PaymentFilterFromJSONTyped(json: any, ignoreDiscriminator: boole
         
         'minTime': json['minTime'] == null ? undefined : (new Date(json['minTime'])),
         'maxTime': json['maxTime'] == null ? undefined : (new Date(json['maxTime'])),
+        'buyerState': json['buyerState'] == null ? undefined : json['buyerState'],
         'states': json['states'] == null ? undefined : json['states'],
         'notStates': json['notStates'] == null ? undefined : json['notStates'],
         'userId': json['userId'] == null ? undefined : json['userId'],
@@ -221,6 +228,7 @@ export function PaymentFilterToJSONTyped(value?: PaymentFilter | null, ignoreDis
         
         'minTime': value['minTime'] == null ? value['minTime'] : value['minTime'].toISOString(),
         'maxTime': value['maxTime'] == null ? value['maxTime'] : value['maxTime'].toISOString(),
+        'buyerState': value['buyerState'],
         'states': value['states'],
         'notStates': value['notStates'],
         'userId': value['userId'],

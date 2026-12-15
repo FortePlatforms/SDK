@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.572"
+__version__ = "1.0.596"
 
 # Define package exports
 __all__ = [
@@ -33,6 +33,7 @@ __all__ = [
     "ApiAttributeError",
     "ApiException",
     "AccountActionLogObject",
+    "AccountPermissionsObject",
     "ActionInvocationObject",
     "ActionInvocationStatus",
     "ActionInvocationTrigger",
@@ -166,8 +167,10 @@ __all__ = [
     "ListManagedDatabaseUsersResponse",
     "ListManagedDatabasesResponse",
     "ListMfaMethodsResponse",
+    "ListPaymentLocationsResponse",
     "ListSessionsResponse",
     "ListUserInvitesResponse",
+    "LocationVolume",
     "LogLineObject",
     "LoginHistoryEntry",
     "LoginUserResponse",
@@ -204,6 +207,7 @@ __all__ = [
     "PaginatedResponseBlockedRequestGroup",
     "PaginatedResponseBlockedRequestSample",
     "PaginatedResponseGetWebAppInvocationResponse",
+    "PaginatedResponseListPaymentLocationsResponse",
     "PaginatedResponseLogLineObject",
     "PaginatedResponseLoginHistoryEntry",
     "PaginatedResponseMetricDataSeries",
@@ -354,6 +358,7 @@ from forte_sdk.generated.exceptions import ApiException as ApiException
 
 # import models into sdk package
 from forte_sdk.generated.models.account_action_log_object import AccountActionLogObject as AccountActionLogObject
+from forte_sdk.generated.models.account_permissions_object import AccountPermissionsObject as AccountPermissionsObject
 from forte_sdk.generated.models.action_invocation_object import ActionInvocationObject as ActionInvocationObject
 from forte_sdk.generated.models.action_invocation_status import ActionInvocationStatus as ActionInvocationStatus
 from forte_sdk.generated.models.action_invocation_trigger import ActionInvocationTrigger as ActionInvocationTrigger
@@ -487,8 +492,10 @@ from forte_sdk.generated.models.list_managed_database_slow_queries_response impo
 from forte_sdk.generated.models.list_managed_database_users_response import ListManagedDatabaseUsersResponse as ListManagedDatabaseUsersResponse
 from forte_sdk.generated.models.list_managed_databases_response import ListManagedDatabasesResponse as ListManagedDatabasesResponse
 from forte_sdk.generated.models.list_mfa_methods_response import ListMfaMethodsResponse as ListMfaMethodsResponse
+from forte_sdk.generated.models.list_payment_locations_response import ListPaymentLocationsResponse as ListPaymentLocationsResponse
 from forte_sdk.generated.models.list_sessions_response import ListSessionsResponse as ListSessionsResponse
 from forte_sdk.generated.models.list_user_invites_response import ListUserInvitesResponse as ListUserInvitesResponse
+from forte_sdk.generated.models.location_volume import LocationVolume as LocationVolume
 from forte_sdk.generated.models.log_line_object import LogLineObject as LogLineObject
 from forte_sdk.generated.models.login_history_entry import LoginHistoryEntry as LoginHistoryEntry
 from forte_sdk.generated.models.login_user_response import LoginUserResponse as LoginUserResponse
@@ -525,6 +532,7 @@ from forte_sdk.generated.models.paginated_response_action_invocation_object impo
 from forte_sdk.generated.models.paginated_response_blocked_request_group import PaginatedResponseBlockedRequestGroup as PaginatedResponseBlockedRequestGroup
 from forte_sdk.generated.models.paginated_response_blocked_request_sample import PaginatedResponseBlockedRequestSample as PaginatedResponseBlockedRequestSample
 from forte_sdk.generated.models.paginated_response_get_web_app_invocation_response import PaginatedResponseGetWebAppInvocationResponse as PaginatedResponseGetWebAppInvocationResponse
+from forte_sdk.generated.models.paginated_response_list_payment_locations_response import PaginatedResponseListPaymentLocationsResponse as PaginatedResponseListPaymentLocationsResponse
 from forte_sdk.generated.models.paginated_response_log_line_object import PaginatedResponseLogLineObject as PaginatedResponseLogLineObject
 from forte_sdk.generated.models.paginated_response_login_history_entry import PaginatedResponseLoginHistoryEntry as PaginatedResponseLoginHistoryEntry
 from forte_sdk.generated.models.paginated_response_metric_data_series import PaginatedResponseMetricDataSeries as PaginatedResponseMetricDataSeries

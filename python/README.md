@@ -146,7 +146,7 @@ forte.meter.shutdown()  # push what's left and stop
   about.
 
 Forte Metrics stores every metric the same way, as a name plus dimensions, and you choose the statistic when you
-query it. Data is kept for 15 days.
+query it. Data is kept for 30 days.
 
 Asking for the same name again returns the same instrument, and one name can't be used for two kinds of instrument.
 Invalid names, dimensions and values raise `ValueError` when you call the SDK, so mistakes show up in development.

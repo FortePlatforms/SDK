@@ -1,6 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export * from './AccountActionLogObject';
+export * from './AccountPermissionsObject';
 export * from './ActionInvocationObject';
 export * from './ActionInvocationStatus';
 export * from './ActionInvocationTrigger';
@@ -134,8 +135,10 @@ export * from './ListManagedDatabaseSlowQueriesResponse';
 export * from './ListManagedDatabaseUsersResponse';
 export * from './ListManagedDatabasesResponse';
 export * from './ListMfaMethodsResponse';
+export * from './ListPaymentLocationsResponse';
 export * from './ListSessionsResponse';
 export * from './ListUserInvitesResponse';
+export * from './LocationVolume';
 export * from './LogLineObject';
 export * from './LoginHistoryEntry';
 export * from './LoginUserResponse';
@@ -172,6 +175,7 @@ export * from './PaginatedResponseActionInvocationObject';
 export * from './PaginatedResponseBlockedRequestGroup';
 export * from './PaginatedResponseBlockedRequestSample';
 export * from './PaginatedResponseGetWebAppInvocationResponse';
+export * from './PaginatedResponseListPaymentLocationsResponse';
 export * from './PaginatedResponseLogLineObject';
 export * from './PaginatedResponseLoginHistoryEntry';
 export * from './PaginatedResponseMetricDataSeries';

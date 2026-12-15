@@ -20,6 +20,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from forte_sdk.generated.models.account_permissions_object import AccountPermissionsObject
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +31,8 @@ class CreateProjectApiKeyRequest(BaseModel):
     """ # noqa: E501
     key_name: StrictStr = Field(alias="keyName")
     expiration_time: Optional[datetime] = Field(default=None, alias="expirationTime")
-    __properties: ClassVar[List[str]] = ["keyName", "expirationTime"]
+    permissions: Optional[AccountPermissionsObject] = None
+    __properties: ClassVar[List[str]] = ["keyName", "expirationTime", "permissions"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -71,6 +73,9 @@ class CreateProjectApiKeyRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of permissions
+        if self.permissions:
+            _dict['permissions'] = self.permissions.to_dict()
         # set to None if expiration_time (nullable) is None
         # and model_fields_set contains the field
         if self.expiration_time is None and "expiration_time" in self.model_fields_set:
@@ -89,7 +94,8 @@ class CreateProjectApiKeyRequest(BaseModel):
 
         _obj = cls.model_validate({
             "keyName": obj.get("keyName"),
-            "expirationTime": obj.get("expirationTime")
+            "expirationTime": obj.get("expirationTime"),
+            "permissions": AccountPermissionsObject.from_dict(obj["permissions"]) if obj.get("permissions") is not None else None
         })
         return _obj
 

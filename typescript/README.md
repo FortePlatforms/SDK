@@ -149,7 +149,7 @@ Forte Metrics has no metric types. A metric is a name plus dimensions, and you c
 - **Configuration:** the token comes from `apiToken` or `FORTE_API_TOKEN`, the project from `projectId` or `FORTE_PROJECT_ID`. Without both, or in a browser, the meter ignores recordings and logs one line. Set `meter: { enabled: false }` or `FORTE_METRICS_DISABLED=1` to turn it off.
 - **Limits:** metric names match `[a-zA-Z_:][a-zA-Z0-9_:]*`, are at most 200 characters, and can't start with `forte_`. Dimension keys match `[a-zA-Z_][a-zA-Z0-9_]*`, are at most 64 characters, and can't be `projectId`, `serviceId`, `webAppId`, `databaseId` or start with `forte_`. A series has at most 20 dimensions, counting `serviceId`. A metric holds at most 1,000 series, the most Forte keeps for one metric: values for further dimension combinations are dropped with one warning, so keep unbounded values such as user or request ids out of dimensions. Values are cut to 256 characters, control characters become spaces, and empty values are dropped. Invalid names, keys and values throw.
 
-Forte keeps metric data for 15 days. See [Forte Metrics](https://forteplatforms.com/docs/metrics) for querying and limits per project.
+Forte keeps metric data for 30 days. See [Forte Metrics](https://forteplatforms.com/docs/metrics) for querying and limits per project.
 
 ## API Reference
 

@@ -32,6 +32,7 @@ class PaymentFilter(BaseModel):
     """ # noqa: E501
     min_time: Optional[datetime] = Field(default=None, alias="minTime")
     max_time: Optional[datetime] = Field(default=None, alias="maxTime")
+    buyer_state: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, alias="buyerState")
     states: Optional[Annotated[List[StrictStr], Field(min_length=0, max_length=20)]] = None
     not_states: Optional[Annotated[List[StrictStr], Field(min_length=0, max_length=20)]] = Field(default=None, alias="notStates")
     user_id: Optional[StrictStr] = Field(default=None, alias="userId")
@@ -47,7 +48,20 @@ class PaymentFilter(BaseModel):
     product_group_by: Optional[StrictStr] = Field(default=None, alias="productGroupBy")
     product_key: Optional[Annotated[str, Field(min_length=0, strict=True, max_length=512)]] = Field(default=None, alias="productKey")
     product_metadata_key: Optional[Annotated[str, Field(min_length=0, strict=True, max_length=256)]] = Field(default=None, alias="productMetadataKey")
-    __properties: ClassVar[List[str]] = ["minTime", "maxTime", "states", "notStates", "userId", "userIds", "notUserIds", "ids", "notIds", "subscription", "taxCalculationStatuses", "lineItemDescription", "lineItemDescriptions", "notLineItemDescriptions", "productGroupBy", "productKey", "productMetadataKey"]
+    __properties: ClassVar[List[str]] = ["minTime", "maxTime", "buyerState", "states", "notStates", "userId", "userIds", "notUserIds", "ids", "notIds", "subscription", "taxCalculationStatuses", "lineItemDescription", "lineItemDescriptions", "notLineItemDescriptions", "productGroupBy", "productKey", "productMetadataKey"]
+
+    @field_validator('buyer_state')
+    def buyer_state_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"[A-Z]{2}", value):
+            raise ValueError(r"must validate the regular expression /[A-Z]{2}/")
+        return value
 
     @field_validator('states')
     def states_validate_enum(cls, value):
@@ -129,6 +143,11 @@ class PaymentFilter(BaseModel):
         # and model_fields_set contains the field
         if self.max_time is None and "max_time" in self.model_fields_set:
             _dict['maxTime'] = None
+
+        # set to None if buyer_state (nullable) is None
+        # and model_fields_set contains the field
+        if self.buyer_state is None and "buyer_state" in self.model_fields_set:
+            _dict['buyerState'] = None
 
         # set to None if states (nullable) is None
         # and model_fields_set contains the field
@@ -219,6 +238,7 @@ class PaymentFilter(BaseModel):
         _obj = cls.model_validate({
             "minTime": obj.get("minTime"),
             "maxTime": obj.get("maxTime"),
+            "buyerState": obj.get("buyerState"),
             "states": obj.get("states"),
             "notStates": obj.get("notStates"),
             "userId": obj.get("userId"),

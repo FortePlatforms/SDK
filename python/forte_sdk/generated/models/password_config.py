@@ -34,7 +34,8 @@ class PasswordConfig(BaseModel):
     require_symbol: Optional[StrictBool] = Field(default=None, alias="requireSymbol")
     reset_mode: Optional[StrictStr] = Field(default=None, alias="resetMode")
     reset_link_target_url: Optional[StrictStr] = Field(default=None, alias="resetLinkTargetUrl")
-    __properties: ClassVar[List[str]] = ["minLength", "requireUppercase", "requireLowercase", "requireDigit", "requireSymbol", "resetMode", "resetLinkTargetUrl"]
+    require_current_password_on_change: Optional[StrictBool] = Field(default=None, alias="requireCurrentPasswordOnChange")
+    __properties: ClassVar[List[str]] = ["minLength", "requireUppercase", "requireLowercase", "requireDigit", "requireSymbol", "resetMode", "resetLinkTargetUrl", "requireCurrentPasswordOnChange"]
 
     @field_validator('reset_mode')
     def reset_mode_validate_enum(cls, value):
@@ -120,6 +121,11 @@ class PasswordConfig(BaseModel):
         if self.reset_link_target_url is None and "reset_link_target_url" in self.model_fields_set:
             _dict['resetLinkTargetUrl'] = None
 
+        # set to None if require_current_password_on_change (nullable) is None
+        # and model_fields_set contains the field
+        if self.require_current_password_on_change is None and "require_current_password_on_change" in self.model_fields_set:
+            _dict['requireCurrentPasswordOnChange'] = None
+
         return _dict
 
     @classmethod
@@ -138,7 +144,8 @@ class PasswordConfig(BaseModel):
             "requireDigit": obj.get("requireDigit"),
             "requireSymbol": obj.get("requireSymbol"),
             "resetMode": obj.get("resetMode"),
-            "resetLinkTargetUrl": obj.get("resetLinkTargetUrl")
+            "resetLinkTargetUrl": obj.get("resetLinkTargetUrl"),
+            "requireCurrentPasswordOnChange": obj.get("requireCurrentPasswordOnChange")
         })
         return _obj
 

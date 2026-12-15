@@ -239,6 +239,7 @@ export const AccountActionLogObjectActionTypeType = {
     OAUTH_GRANT_CREATED: 'OAUTH_GRANT_CREATED',
     OAUTH_GRANT_UPDATED: 'OAUTH_GRANT_UPDATED',
     OAUTH_GRANT_DELETED: 'OAUTH_GRANT_DELETED',
+    API_KEY_DELETED: 'API_KEY_DELETED',
     SUSPICIOUS_USER_ACTIVITY_DETECTED: 'SUSPICIOUS_USER_ACTIVITY_DETECTED'
 } as const;
 export type AccountActionLogObjectActionTypeType = typeof AccountActionLogObjectActionTypeType[keyof typeof AccountActionLogObjectActionTypeType];

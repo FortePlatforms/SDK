@@ -383,6 +383,8 @@ public class AccountActionLogObject {
     
     OAUTH_GRANT_DELETED(String.valueOf("OAUTH_GRANT_DELETED")),
     
+    API_KEY_DELETED(String.valueOf("API_KEY_DELETED")),
+    
     SUSPICIOUS_USER_ACTIVITY_DETECTED(String.valueOf("SUSPICIOUS_USER_ACTIVITY_DETECTED"));
 
     private String value;

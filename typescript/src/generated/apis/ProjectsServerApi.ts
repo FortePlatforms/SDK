@@ -444,6 +444,11 @@ import {
     PaginatedResponseGetWebAppInvocationResponseToJSON,
 } from '../models/PaginatedResponseGetWebAppInvocationResponse';
 import {
+    type PaginatedResponseListPaymentLocationsResponse,
+    PaginatedResponseListPaymentLocationsResponseFromJSON,
+    PaginatedResponseListPaymentLocationsResponseToJSON,
+} from '../models/PaginatedResponseListPaymentLocationsResponse';
+import {
     type PaginatedResponseLogLineObject,
     PaginatedResponseLogLineObjectFromJSON,
     PaginatedResponseLogLineObjectToJSON,
@@ -1372,6 +1377,14 @@ export interface ListManagedDatabasesRequest {
     projectId: string;
     page?: number;
     pageSize?: number;
+}
+
+export interface ListPaymentLocationsRequest {
+    projectId: string;
+    minTime: Date;
+    maxTime: Date;
+    usStates?: boolean;
+    nextToken?: string;
 }
 
 export interface ListPaymentTriggerInvocationsRequest {
@@ -7720,6 +7733,79 @@ export class ProjectsServerApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for listPaymentLocations without sending the request
+     */
+    async listPaymentLocationsRequestOpts(requestParameters: ListPaymentLocationsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling listPaymentLocations().'
+            );
+        }
+
+        if (requestParameters['minTime'] == null) {
+            throw new runtime.RequiredError(
+                'minTime',
+                'Required parameter "minTime" was null or undefined when calling listPaymentLocations().'
+            );
+        }
+
+        if (requestParameters['maxTime'] == null) {
+            throw new runtime.RequiredError(
+                'maxTime',
+                'Required parameter "maxTime" was null or undefined when calling listPaymentLocations().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['minTime'] != null) {
+            queryParameters['minTime'] = (requestParameters['minTime'] as any).toISOString();
+        }
+
+        if (requestParameters['maxTime'] != null) {
+            queryParameters['maxTime'] = (requestParameters['maxTime'] as any).toISOString();
+        }
+
+        if (requestParameters['usStates'] != null) {
+            queryParameters['usStates'] = requestParameters['usStates'];
+        }
+
+        if (requestParameters['nextToken'] != null) {
+            queryParameters['nextToken'] = requestParameters['nextToken'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/v1/projects/{projectId}/payments/analytics/locations`;
+        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     */
+    async listPaymentLocationsRaw(requestParameters: ListPaymentLocationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedResponseListPaymentLocationsResponse>> {
+        const requestOptions = await this.listPaymentLocationsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PaginatedResponseListPaymentLocationsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async listPaymentLocations(requestParameters: ListPaymentLocationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedResponseListPaymentLocationsResponse> {
+        const response = await this.listPaymentLocationsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for listPaymentTriggerInvocations without sending the request
      */
     async listPaymentTriggerInvocationsRequestOpts(requestParameters: ListPaymentTriggerInvocationsRequest): Promise<runtime.RequestOpts> {
@@ -12989,6 +13075,7 @@ export const ListUserActionLogsActionTypeType = {
     IMPERSONATION_TOKEN_ISSUED: 'IMPERSONATION_TOKEN_ISSUED',
     PASSWORD_SET: 'PASSWORD_SET',
     PASSWORD_CHANGED: 'PASSWORD_CHANGED',
+    UNPROVEN_CREDENTIALS_CLEARED: 'UNPROVEN_CREDENTIALS_CLEARED',
     PASSWORD_RESET_REQUESTED: 'PASSWORD_RESET_REQUESTED',
     PASSWORD_RESET_COMPLETED: 'PASSWORD_RESET_COMPLETED',
     PASSWORD_LOGIN_SUCCESS: 'PASSWORD_LOGIN_SUCCESS',
@@ -13058,6 +13145,7 @@ export const ListUserActionLogsNotActionTypeType = {
     IMPERSONATION_TOKEN_ISSUED: 'IMPERSONATION_TOKEN_ISSUED',
     PASSWORD_SET: 'PASSWORD_SET',
     PASSWORD_CHANGED: 'PASSWORD_CHANGED',
+    UNPROVEN_CREDENTIALS_CLEARED: 'UNPROVEN_CREDENTIALS_CLEARED',
     PASSWORD_RESET_REQUESTED: 'PASSWORD_RESET_REQUESTED',
     PASSWORD_RESET_COMPLETED: 'PASSWORD_RESET_COMPLETED',
     PASSWORD_LOGIN_SUCCESS: 'PASSWORD_LOGIN_SUCCESS',
