@@ -1,0 +1,44 @@
+name: Publish Java Prometheus and Micrometer adapters
+
+on:
+  push:
+    paths:
+      - "java-prometheus-adapter/**"
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: 11
+          distribution: temurin
+          server-id: central
+          server-username: CENTRAL_TOKEN_USERNAME
+          server-password: CENTRAL_TOKEN_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: GPG_PASSPHRASE
+
+      # The version only changes on a release, so a docs-only sync finds it published already.
+      - name: Publish to Maven Central
+        run: |
+          cd java-prometheus-adapter
+          VERSION="$(mvn -q -N help:evaluate -Dexpression=project.version -DforceStdout)"
+          POM="https://repo1.maven.org/maven2/com/forteplatforms/sdk-prometheus-adapter/$VERSION/sdk-prometheus-adapter-$VERSION.pom"
+          if curl -sf -o /dev/null "$POM"; then
+            echo "Version $VERSION is already published."
+          else
+            mvn clean deploy -P sign-artifacts -DskipTests
+          fi
+        env:
+          CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+          CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
