@@ -1,0 +1,42 @@
+name: Publish TypeScript Prometheus adapter
+
+on:
+  push:
+    paths:
+      - "typescript-prometheus-adapter/**"
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+
+      - name: Install and build
+        run: |
+          cd typescript-prometheus-adapter
+          npm install
+          npm run build
+
+      # The version only changes on a release, so a docs-only sync finds it published already.
+      - name: Publish to npm
+        run: |
+          cd typescript-prometheus-adapter
+          PACKAGE="$(node -p "require('./package.json').name")@$(node -p "require('./package.json').version")"
+          if npm view "$PACKAGE" version > /dev/null 2>&1; then
+            echo "$PACKAGE is already published."
+          else
+            npm publish --access public
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

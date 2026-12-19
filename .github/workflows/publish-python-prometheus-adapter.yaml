@@ -1,0 +1,39 @@
+name: Publish Python Prometheus adapter
+
+on:
+  push:
+    paths:
+      - "python-prometheus-adapter/**"
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install build tools
+        run: pip install build twine
+
+      - name: Build package
+        run: |
+          cd python-prometheus-adapter
+          python -m build
+
+      # The version only changes on a release, so a docs-only sync finds it published already.
+      - name: Publish to PyPI
+        run: |
+          cd python-prometheus-adapter
+          twine upload --skip-existing dist/*
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
