@@ -286,6 +286,14 @@ final class PushEngine {
                 double baseline = readBaseline(key);
                 // A lower total means the source reset (restart, re-registered meter): count from zero.
                 sendValue = value < baseline ? value : value - baseline;
+                if (sendValue == 0) {
+                    // An idle counter sends nothing, like the Forte SDK meter: a zero adds a stored datapoint and
+                    // skews Average and Count. After a reset to zero the batch still lowers the baseline.
+                    if (value < baseline) {
+                        current.cumulativeValues.put(key, value);
+                    }
+                    return;
+                }
             }
             startSeries(sample.getName(), dimensions);
             json.append(",\"value\":");

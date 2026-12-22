@@ -134,7 +134,7 @@ A Forte metric is a name plus dimensions. You pick the statistic, such as SUM, A
 
 A histogram arrives as one metric that you can query with AVG, COUNT, or percentiles such as P95. Percentiles are as precise as your bucket boundaries: each observation counts at the upper bound of its bucket, and observations above the highest bound count at that bound. If more than 100 buckets receive observations between two flushes, that datapoint carries only the sum and count. A summary has no buckets, so query it with AVG or COUNT.
 
-Counters, histograms, and summaries are sent as the increase since the last batch Forte accepted, not as running totals. If a counter goes down, the adapter treats it as a reset (usually a process restart) and sends the current value. Every counter is sent on every flush, including when it hasn't changed. A histogram or summary is sent only when it has new observations.
+Counters, histograms, and summaries are sent as the increase since the last batch Forte accepted, not as running totals. If a counter goes down, the adapter treats it as a reset (usually a process restart) and sends the current value. A counter is sent only when it has increased, and a histogram or summary only when it has new observations.
 
 Prometheus labels become Forte dimensions. `_created` samples are skipped, as are samples whose value is NaN or infinite.
 

@@ -172,7 +172,7 @@ In a plain servlet app, implement `jakarta.servlet.Filter` the same way: call `c
 ## How increments and retries work
 
 Forte stores counters as increments, not running totals. The exporter remembers the last total the server accepted
-for each series and sends the difference, including a zero when nothing changed. If a total goes down because the
+for each series and sends the difference. A counter that hasn't changed sends nothing. If a total goes down because the
 process restarted or a meter was re-registered, the exporter treats the new total as the increment since the reset.
 Histograms, summaries and timers work the same way: each push describes only the observations made since the last
 push the server accepted.

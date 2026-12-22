@@ -85,6 +85,8 @@ export interface ListProjectMetricsRequest {
     projectId: string;
     pageToken?: string;
     pageSize?: number;
+    search?: string;
+    metricName?: string;
 }
 
 /**
@@ -320,6 +322,14 @@ export class ProjectMetricsServerApi extends runtime.BaseAPI {
 
         if (requestParameters['pageSize'] != null) {
             queryParameters['pageSize'] = requestParameters['pageSize'];
+        }
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['metricName'] != null) {
+            queryParameters['metricName'] = requestParameters['metricName'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};

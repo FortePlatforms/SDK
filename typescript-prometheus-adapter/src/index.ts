@@ -451,6 +451,8 @@ function measureSeries(series: CollectedSeries, baseline: Baseline | undefined):
   // A lower total means the process restarted; everything counted since then is new.
   const increase = acknowledged === undefined || series.value < acknowledged ? series.value : series.value - acknowledged;
   if (increase < 0) return { datapoint: null };
+  // An idle counter sends nothing, like the Forte SDK meter: a zero adds a stored datapoint and skews Average and Count.
+  if (increase === 0) return { datapoint: null, nextBaseline: series.value };
   return { datapoint: { value: increase }, nextBaseline: series.value };
 }
 

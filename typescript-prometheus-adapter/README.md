@@ -83,7 +83,7 @@ A Forte metric is a name plus dimensions, and it has no type. You choose the sta
 
 | Prometheus | What the adapter sends |
 |---|---|
-| Counter | The increase since the last accepted push. |
+| Counter | The increase since the last accepted push. Nothing is sent when it hasn't increased. |
 | Gauge | The current value. |
 | Histogram | One metric named after the histogram. Each push holds the observations recorded since the last accepted push: their sum, their count, and how many fell in each bucket. |
 | Summary | One metric named after the summary, holding the sum and count of the observations recorded since the last accepted push. Each quantile is sent as its current value on `<name>_quantile`, with a `quantile` dimension. |

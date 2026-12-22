@@ -657,11 +657,13 @@ public class ProjectMetricsServerApi {
    * @param projectId  (required)
    * @param pageToken nextPageToken from the previous page. (optional)
    * @param pageSize 1-500, default 100. (optional)
+   * @param search Search metric names and platform descriptions by keyword. (optional)
+   * @param metricName Match the exact, case-sensitive metric name. (optional)
    * @return PaginatedResponseMetricSummary
    * @throws ApiException if fails to make API call
    */
-  public PaginatedResponseMetricSummary listProjectMetrics(@javax.annotation.Nonnull String projectId, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Integer pageSize) throws ApiException {
-    return listProjectMetrics(projectId, pageToken, pageSize, null);
+  public PaginatedResponseMetricSummary listProjectMetrics(@javax.annotation.Nonnull String projectId, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Integer pageSize, @javax.annotation.Nullable String search, @javax.annotation.Nullable String metricName) throws ApiException {
+    return listProjectMetrics(projectId, pageToken, pageSize, search, metricName, null);
   }
 
   /**
@@ -670,12 +672,14 @@ public class ProjectMetricsServerApi {
    * @param projectId  (required)
    * @param pageToken nextPageToken from the previous page. (optional)
    * @param pageSize 1-500, default 100. (optional)
+   * @param search Search metric names and platform descriptions by keyword. (optional)
+   * @param metricName Match the exact, case-sensitive metric name. (optional)
    * @param headers Optional headers to include in the request
    * @return PaginatedResponseMetricSummary
    * @throws ApiException if fails to make API call
    */
-  public PaginatedResponseMetricSummary listProjectMetrics(@javax.annotation.Nonnull String projectId, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Integer pageSize, Map<String, String> headers) throws ApiException {
-    ApiResponse<PaginatedResponseMetricSummary> localVarResponse = listProjectMetricsWithHttpInfo(projectId, pageToken, pageSize, headers);
+  public PaginatedResponseMetricSummary listProjectMetrics(@javax.annotation.Nonnull String projectId, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Integer pageSize, @javax.annotation.Nullable String search, @javax.annotation.Nullable String metricName, Map<String, String> headers) throws ApiException {
+    ApiResponse<PaginatedResponseMetricSummary> localVarResponse = listProjectMetricsWithHttpInfo(projectId, pageToken, pageSize, search, metricName, headers);
     return localVarResponse.getData();
   }
 
@@ -685,11 +689,13 @@ public class ProjectMetricsServerApi {
    * @param projectId  (required)
    * @param pageToken nextPageToken from the previous page. (optional)
    * @param pageSize 1-500, default 100. (optional)
+   * @param search Search metric names and platform descriptions by keyword. (optional)
+   * @param metricName Match the exact, case-sensitive metric name. (optional)
    * @return ApiResponse&lt;PaginatedResponseMetricSummary&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<PaginatedResponseMetricSummary> listProjectMetricsWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Integer pageSize) throws ApiException {
-    return listProjectMetricsWithHttpInfo(projectId, pageToken, pageSize, null);
+  public ApiResponse<PaginatedResponseMetricSummary> listProjectMetricsWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Integer pageSize, @javax.annotation.Nullable String search, @javax.annotation.Nullable String metricName) throws ApiException {
+    return listProjectMetricsWithHttpInfo(projectId, pageToken, pageSize, search, metricName, null);
   }
 
   /**
@@ -698,12 +704,14 @@ public class ProjectMetricsServerApi {
    * @param projectId  (required)
    * @param pageToken nextPageToken from the previous page. (optional)
    * @param pageSize 1-500, default 100. (optional)
+   * @param search Search metric names and platform descriptions by keyword. (optional)
+   * @param metricName Match the exact, case-sensitive metric name. (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PaginatedResponseMetricSummary&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<PaginatedResponseMetricSummary> listProjectMetricsWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Integer pageSize, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = listProjectMetricsRequestBuilder(projectId, pageToken, pageSize, headers);
+  public ApiResponse<PaginatedResponseMetricSummary> listProjectMetricsWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Integer pageSize, @javax.annotation.Nullable String search, @javax.annotation.Nullable String metricName, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = listProjectMetricsRequestBuilder(projectId, pageToken, pageSize, search, metricName, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -750,7 +758,7 @@ public class ProjectMetricsServerApi {
     }
   }
 
-  private HttpRequest.Builder listProjectMetricsRequestBuilder(@javax.annotation.Nonnull String projectId, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Integer pageSize, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder listProjectMetricsRequestBuilder(@javax.annotation.Nonnull String projectId, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Integer pageSize, @javax.annotation.Nullable String search, @javax.annotation.Nullable String metricName, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'projectId' is set
     if (projectId == null) {
       throw new ApiException(400, "Missing the required parameter 'projectId' when calling listProjectMetrics");
@@ -768,6 +776,10 @@ public class ProjectMetricsServerApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("pageToken", pageToken));
     localVarQueryParameterBaseName = "pageSize";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("pageSize", pageSize));
+    localVarQueryParameterBaseName = "search";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("search", search));
+    localVarQueryParameterBaseName = "metricName";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("metricName", metricName));
 
     if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
       StringJoiner queryJoiner = new StringJoiner("&");

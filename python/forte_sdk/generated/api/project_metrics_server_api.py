@@ -1095,6 +1095,8 @@ class ProjectMetricsServerApi:
         project_id: StrictStr,
         page_token: Annotated[Optional[StrictStr], Field(description="nextPageToken from the previous page.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="1-500, default 100.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search metric names and platform descriptions by keyword.")] = None,
+        metric_name: Annotated[Optional[StrictStr], Field(description="Match the exact, case-sensitive metric name.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1117,6 +1119,10 @@ class ProjectMetricsServerApi:
         :type page_token: str
         :param page_size: 1-500, default 100.
         :type page_size: int
+        :param search: Search metric names and platform descriptions by keyword.
+        :type search: str
+        :param metric_name: Match the exact, case-sensitive metric name.
+        :type metric_name: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1143,6 +1149,8 @@ class ProjectMetricsServerApi:
             project_id=project_id,
             page_token=page_token,
             page_size=page_size,
+            search=search,
+            metric_name=metric_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1169,6 +1177,8 @@ class ProjectMetricsServerApi:
         project_id: StrictStr,
         page_token: Annotated[Optional[StrictStr], Field(description="nextPageToken from the previous page.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="1-500, default 100.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search metric names and platform descriptions by keyword.")] = None,
+        metric_name: Annotated[Optional[StrictStr], Field(description="Match the exact, case-sensitive metric name.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1191,6 +1201,10 @@ class ProjectMetricsServerApi:
         :type page_token: str
         :param page_size: 1-500, default 100.
         :type page_size: int
+        :param search: Search metric names and platform descriptions by keyword.
+        :type search: str
+        :param metric_name: Match the exact, case-sensitive metric name.
+        :type metric_name: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1217,6 +1231,8 @@ class ProjectMetricsServerApi:
             project_id=project_id,
             page_token=page_token,
             page_size=page_size,
+            search=search,
+            metric_name=metric_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1243,6 +1259,8 @@ class ProjectMetricsServerApi:
         project_id: StrictStr,
         page_token: Annotated[Optional[StrictStr], Field(description="nextPageToken from the previous page.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="1-500, default 100.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search metric names and platform descriptions by keyword.")] = None,
+        metric_name: Annotated[Optional[StrictStr], Field(description="Match the exact, case-sensitive metric name.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1265,6 +1283,10 @@ class ProjectMetricsServerApi:
         :type page_token: str
         :param page_size: 1-500, default 100.
         :type page_size: int
+        :param search: Search metric names and platform descriptions by keyword.
+        :type search: str
+        :param metric_name: Match the exact, case-sensitive metric name.
+        :type metric_name: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1291,6 +1313,8 @@ class ProjectMetricsServerApi:
             project_id=project_id,
             page_token=page_token,
             page_size=page_size,
+            search=search,
+            metric_name=metric_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1312,6 +1336,8 @@ class ProjectMetricsServerApi:
         project_id,
         page_token,
         page_size,
+        search,
+        metric_name,
         _request_auth,
         _content_type,
         _headers,
@@ -1343,6 +1369,14 @@ class ProjectMetricsServerApi:
         if page_size is not None:
             
             _query_params.append(('pageSize', page_size))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if metric_name is not None:
+            
+            _query_params.append(('metricName', metric_name))
             
         # process the header parameters
         # process the form parameters

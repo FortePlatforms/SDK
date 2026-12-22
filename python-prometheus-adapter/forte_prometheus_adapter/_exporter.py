@@ -275,12 +275,19 @@ class ForteMetricsExporter:
         return batches
 
     def _create_datapoint(self, key: SeriesKey, point: Point) -> Optional[Dict[str, Any]]:
-        """Returns what to send for a series, or None when a histogram or summary has no new observations."""
+        """Returns what to send for a series, or None when it counted or observed nothing new."""
         previous = self._baselines.get(key)
         if isinstance(point, DistributionPoint):
             return create_distribution_datapoint(point.totals, previous if isinstance(previous, Totals) else None)
         if point.cumulative:
-            return {"value": get_increase(point.value, previous if isinstance(previous, float) else None)}
+            increase = get_increase(point.value, previous if isinstance(previous, float) else None)
+            if increase == 0:
+                # An idle counter sends nothing, like the Forte SDK meter: a zero adds a stored datapoint and skews
+                # Average and Count. No batch will acknowledge this reading, so a counter reset to zero lowers its
+                # baseline here.
+                self._baselines[key] = point.value
+                return None
+            return {"value": increase}
         return {"value": point.value}
 
     def _send_batch(self, batch: _Batch, timeout: float) -> str:
