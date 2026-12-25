@@ -30,13 +30,13 @@ export interface ForteApiException {
      * @type {string}
      * @memberof ForteApiException
      */
-    message?: string;
+    forteExceptionType?: string;
     /**
      * 
      * @type {string}
      * @memberof ForteApiException
      */
-    forteExceptionType?: string;
+    message?: string;
 }
 
 
@@ -424,6 +424,8 @@ export const ForteApiExceptionErrorCodeType = {
     DNS_ZONE_MERGE_NOT_READY: 'DNS_ZONE_MERGE_NOT_READY',
     DNS_ZONE_PARENT_STILL_DELEGATED: 'DNS_ZONE_PARENT_STILL_DELEGATED',
     DNS_ZONE_DELEGATION_CHECK_FAILED: 'DNS_ZONE_DELEGATION_CHECK_FAILED',
+    DNS_ZONE_ALREADY_DELEGATED: 'DNS_ZONE_ALREADY_DELEGATED',
+    DNS_ZONE_STILL_DELEGATED: 'DNS_ZONE_STILL_DELEGATED',
     DNS_ZONE_DELETING: 'DNS_ZONE_DELETING',
     DNS_ZONE_INVALID_DOMAIN: 'DNS_ZONE_INVALID_DOMAIN',
     DNS_ZONE_RESERVED_SUFFIX: 'DNS_ZONE_RESERVED_SUFFIX',
@@ -507,8 +509,8 @@ export function ForteApiExceptionFromJSONTyped(json: any, ignoreDiscriminator: b
     return {
         
         'errorCode': json['errorCode'] == null ? undefined : json['errorCode'],
-        'message': json['message'] == null ? undefined : json['message'],
         'forteExceptionType': json['forteExceptionType'] == null ? undefined : json['forteExceptionType'],
+        'message': json['message'] == null ? undefined : json['message'],
     };
 }
 
@@ -524,8 +526,8 @@ export function ForteApiExceptionToJSONTyped(value?: ForteApiException | null, i
     return {
         
         'errorCode': value['errorCode'],
-        'message': value['message'],
         'forteExceptionType': value['forteExceptionType'],
+        'message': value['message'],
     };
 }
 

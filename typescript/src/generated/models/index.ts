@@ -115,6 +115,8 @@ export * from './GetRequestBodyDownloadLinkResponse';
 export * from './GetServiceBlockedRequestMetricsResponse';
 export * from './GetServiceCodeSourceStatusResponse';
 export * from './GetServiceRouteTimeMetricsResponse';
+export * from './GetUserSessionInfoRequest';
+export * from './GetUserSessionInfoResponse';
 export * from './GetWebAppBlockedRequestMetricsResponse';
 export * from './GetWebAppInvocationResponse';
 export * from './HealthCheckConfig';

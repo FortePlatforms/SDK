@@ -339,6 +339,16 @@ import {
     GetServiceRouteTimeMetricsResponseToJSON,
 } from '../models/GetServiceRouteTimeMetricsResponse';
 import {
+    type GetUserSessionInfoRequest,
+    GetUserSessionInfoRequestFromJSON,
+    GetUserSessionInfoRequestToJSON,
+} from '../models/GetUserSessionInfoRequest';
+import {
+    type GetUserSessionInfoResponse,
+    GetUserSessionInfoResponseFromJSON,
+    GetUserSessionInfoResponseToJSON,
+} from '../models/GetUserSessionInfoResponse';
+import {
     type GetWebAppBlockedRequestMetricsResponse,
     GetWebAppBlockedRequestMetricsResponseFromJSON,
     GetWebAppBlockedRequestMetricsResponseToJSON,
@@ -1257,6 +1267,11 @@ export interface GetUserMetricsRequest {
     minTime?: Date;
     maxTime?: Date;
     granularity?: GetUserMetricsGranularityType;
+}
+
+export interface GetUserSessionInfoOperationRequest {
+    projectId: string;
+    getUserSessionInfoRequest: GetUserSessionInfoRequest;
 }
 
 export interface GetUserSubscriptionRequest {
@@ -6695,6 +6710,59 @@ export class ProjectsServerApi extends runtime.BaseAPI {
      */
     async getUserMetrics(requestParameters: GetUserMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UserMetricsResponse> {
         const response = await this.getUserMetricsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getUserSessionInfo without sending the request
+     */
+    async getUserSessionInfoRequestOpts(requestParameters: GetUserSessionInfoOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getUserSessionInfo().'
+            );
+        }
+
+        if (requestParameters['getUserSessionInfoRequest'] == null) {
+            throw new runtime.RequiredError(
+                'getUserSessionInfoRequest',
+                'Required parameter "getUserSessionInfoRequest" was null or undefined when calling getUserSessionInfo().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/v1/projects/{projectId}/users/session-info`;
+        urlPath = urlPath.replace('{projectId}', encodeURIComponent(String(requestParameters['projectId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GetUserSessionInfoRequestToJSON(requestParameters['getUserSessionInfoRequest']),
+        };
+    }
+
+    /**
+     */
+    async getUserSessionInfoRaw(requestParameters: GetUserSessionInfoOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetUserSessionInfoResponse>> {
+        const requestOptions = await this.getUserSessionInfoRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetUserSessionInfoResponseFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getUserSessionInfo(requestParameters: GetUserSessionInfoOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUserSessionInfoResponse> {
+        const response = await this.getUserSessionInfoRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -83,6 +83,8 @@ import com.forteplatforms.sdk.generated.model.GetRequestBodyDownloadLinkResponse
 import com.forteplatforms.sdk.generated.model.GetServiceBlockedRequestMetricsResponse;
 import com.forteplatforms.sdk.generated.model.GetServiceCodeSourceStatusResponse;
 import com.forteplatforms.sdk.generated.model.GetServiceRouteTimeMetricsResponse;
+import com.forteplatforms.sdk.generated.model.GetUserSessionInfoRequest;
+import com.forteplatforms.sdk.generated.model.GetUserSessionInfoResponse;
 import com.forteplatforms.sdk.generated.model.GetWebAppBlockedRequestMetricsResponse;
 import com.forteplatforms.sdk.generated.model.GetWebAppInvocationResponse;
 import com.forteplatforms.sdk.generated.model.ImpersonationTokenResponse;
@@ -11451,6 +11453,138 @@ public class ProjectsServerApi {
     localVarRequestBuilder.header("Accept", "*/*");
 
     localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param getUserSessionInfoRequest  (required)
+   * @return GetUserSessionInfoResponse
+   * @throws ApiException if fails to make API call
+   */
+  public GetUserSessionInfoResponse getUserSessionInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull GetUserSessionInfoRequest getUserSessionInfoRequest) throws ApiException {
+    return getUserSessionInfo(projectId, getUserSessionInfoRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param getUserSessionInfoRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return GetUserSessionInfoResponse
+   * @throws ApiException if fails to make API call
+   */
+  public GetUserSessionInfoResponse getUserSessionInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull GetUserSessionInfoRequest getUserSessionInfoRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<GetUserSessionInfoResponse> localVarResponse = getUserSessionInfoWithHttpInfo(projectId, getUserSessionInfoRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param getUserSessionInfoRequest  (required)
+   * @return ApiResponse&lt;GetUserSessionInfoResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<GetUserSessionInfoResponse> getUserSessionInfoWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull GetUserSessionInfoRequest getUserSessionInfoRequest) throws ApiException {
+    return getUserSessionInfoWithHttpInfo(projectId, getUserSessionInfoRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param projectId  (required)
+   * @param getUserSessionInfoRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;GetUserSessionInfoResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<GetUserSessionInfoResponse> getUserSessionInfoWithHttpInfo(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull GetUserSessionInfoRequest getUserSessionInfoRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getUserSessionInfoRequestBuilder(projectId, getUserSessionInfoRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getUserSessionInfo", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<GetUserSessionInfoResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        GetUserSessionInfoResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<GetUserSessionInfoResponse>() {});
+        
+
+        return new ApiResponse<GetUserSessionInfoResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getUserSessionInfoRequestBuilder(@javax.annotation.Nonnull String projectId, @javax.annotation.Nonnull GetUserSessionInfoRequest getUserSessionInfoRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'projectId' is set
+    if (projectId == null) {
+      throw new ApiException(400, "Missing the required parameter 'projectId' when calling getUserSessionInfo");
+    }
+    // verify the required parameter 'getUserSessionInfoRequest' is set
+    if (getUserSessionInfoRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'getUserSessionInfoRequest' when calling getUserSessionInfo");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/projects/{projectId}/users/session-info"
+        .replace("{projectId}", ApiClient.urlEncode(projectId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "*/*");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(getUserSessionInfoRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }

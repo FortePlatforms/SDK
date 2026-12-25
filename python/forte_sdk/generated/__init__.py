@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.597"
+__version__ = "1.0.599"
 
 # Define package exports
 __all__ = [
@@ -147,6 +147,8 @@ __all__ = [
     "GetServiceBlockedRequestMetricsResponse",
     "GetServiceCodeSourceStatusResponse",
     "GetServiceRouteTimeMetricsResponse",
+    "GetUserSessionInfoRequest",
+    "GetUserSessionInfoResponse",
     "GetWebAppBlockedRequestMetricsResponse",
     "GetWebAppInvocationResponse",
     "HealthCheckConfig",
@@ -472,6 +474,8 @@ from forte_sdk.generated.models.get_request_body_download_link_response import G
 from forte_sdk.generated.models.get_service_blocked_request_metrics_response import GetServiceBlockedRequestMetricsResponse as GetServiceBlockedRequestMetricsResponse
 from forte_sdk.generated.models.get_service_code_source_status_response import GetServiceCodeSourceStatusResponse as GetServiceCodeSourceStatusResponse
 from forte_sdk.generated.models.get_service_route_time_metrics_response import GetServiceRouteTimeMetricsResponse as GetServiceRouteTimeMetricsResponse
+from forte_sdk.generated.models.get_user_session_info_request import GetUserSessionInfoRequest as GetUserSessionInfoRequest
+from forte_sdk.generated.models.get_user_session_info_response import GetUserSessionInfoResponse as GetUserSessionInfoResponse
 from forte_sdk.generated.models.get_web_app_blocked_request_metrics_response import GetWebAppBlockedRequestMetricsResponse as GetWebAppBlockedRequestMetricsResponse
 from forte_sdk.generated.models.get_web_app_invocation_response import GetWebAppInvocationResponse as GetWebAppInvocationResponse
 from forte_sdk.generated.models.health_check_config import HealthCheckConfig as HealthCheckConfig

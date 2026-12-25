@@ -1,6 +1,6 @@
 [project]
 name = "forte-sdk"
-version = "1.0.597"
+version = "1.0.599"
 description = "Official Python SDK for Forte Platforms"
 license = "MIT"
 authors = [
